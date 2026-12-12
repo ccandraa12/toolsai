@@ -1,0 +1,6 @@
+FUZZ,url,redirectlocation,position,status_code,content_length,content_words,content_lines,content_type,duration,resultfile
+users,https://management.kodegiri.com/api/users,https://management.kodegiri.com/login,8,302,761,65,13,text/html; charset=utf-8,167.3452ms,
+user,https://management.kodegiri.com/api/user,https://management.kodegiri.com/login,9,302,761,65,13,text/html; charset=utf-8,171.0737ms,
+login,https://management.kodegiri.com/api/login,,12,405,2492,164,25,text/html; charset=utf-8,171.0737ms,
+logout,https://management.kodegiri.com/api/logout,,15,405,2492,164,25,text/html; charset=utf-8,299.5342ms,
+permissions,https://management.kodegiri.com/api/permissions,https://management.kodegiri.com/login,65,302,761,65,13,text/html; charset=utf-8,119.3793ms,

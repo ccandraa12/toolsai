@@ -1,0 +1,26 @@
+[
+  {
+    "email": "admin@kodegiri.com",
+    "status": 200,
+    "response": "{\"message\":\"We have emailed your password reset link!\"}",
+    "ms": 431
+  },
+  {
+    "email": "nonexistentqczz9h@example.com",
+    "status": 422,
+    "response": "{\"message\":\"We can't find a user with that email address.\",\"errors\":{\"email\":[\"We can't find a user with that email address.\"]}}",
+    "ms": 382
+  },
+  {
+    "rate_limit_burst": [
+      422,
+      422,
+      422,
+      422,
+      422,
+      422,
+      422,
+      422
+    ]
+  }
+]

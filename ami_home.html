@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AMI Neo by Kodegiri | Business Intelligence, within Reach</title>
+  <meta name="description"
+    content="AMI Neo is an AI business intelligence partner that connects your internal company data with live market intelligence to deliver relevant, contextual executive insights." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css?v=2.4.1" />
+  <link rel="icon" type="image/png" href="/images/favicon.png" />
+  <link rel="shortcut icon" href="/images/favicon.png" />
+</head>
+
+<body>
+  <div id="app">
+    <div class="ami-home-scroll" id="ami-home-scroll">
+      <header class="ami-home-header">
+        <div class="ami-home-w ami-home-header-inner">
+          <a href="#top" class="ami-home-scroll-link" data-target="top"
+            style="display:inline-flex;align-items:center;gap:10px;text-decoration:none;min-height:44px">
+            <img src="/images/logo.png" alt="AMI Neo by Kodegiri" width="128" height="36"
+              style="height:36px;width:auto" />
+          </a>
+
+          <nav class="ami-home-nav" aria-label="Primary navigation">
+            <a href="#top" class="ami-home-nav-link active ami-home-scroll-link" data-target="top">Home</a>
+            <a href="#perspectives" class="ami-home-nav-link ami-home-scroll-link" data-target="perspectives">Leadership
+              Decisions</a>
+            <a href="#benchmark" class="ami-home-nav-link ami-home-scroll-link" data-target="benchmark">Market
+              Benchmark</a>
+            <a href="#governance" class="ami-home-nav-link ami-home-scroll-link" data-target="governance">Governance</a>
+            <a href="#walkthrough" class="ami-home-nav-link ami-home-scroll-link" data-target="walkthrough">Book
+              Walkthrough</a>
+          </nav>
+
+          <div style="display:flex;align-items:center;gap:10px">
+            <a href="/login" class="ami-home-btn ami-home-btn-pill-primary ami-open-login-btn">Sign In</a>
+            <button type="button" class="ami-home-btn ami-home-btn-outline ami-home-mobile-btn"
+              id="ami-home-mobile-toggle" aria-expanded="false" aria-controls="ami-home-mobile-drawer"
+              aria-label="Buka menu navigasi">
+              <svg class="ami-hamburger-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="4" y1="6" x2="20" y2="6" />
+                <line x1="4" y1="12" x2="20" y2="12" />
+                <line x1="4" y1="18" x2="20" y2="18" />
+              </svg>
+              <svg class="ami-close-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <nav id="ami-home-mobile-drawer" class="ami-home-mobile-drawer" aria-label="Mobile navigation">
+          <a href="#top" class="ami-home-nav-link ami-home-scroll-link" data-target="top">Home</a>
+          <a href="#perspectives" class="ami-home-nav-link ami-home-scroll-link" data-target="perspectives">Leadership
+            Decisions</a>
+          <a href="#benchmark" class="ami-home-nav-link ami-home-scroll-link" data-target="benchmark">Market
+            Benchmark</a>
+          <a href="#governance" class="ami-home-nav-link ami-home-scroll-link" data-target="governance">Governance</a>
+          <a href="#walkthrough" class="ami-home-nav-link ami-home-scroll-link" data-target="walkthrough">Book
+            Walkthrough</a>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;padding-top:8px">
+            <a href="/login" class="ami-home-btn ami-home-btn-pill-primary ami-open-login-btn" style="flex:1">Sign
+              In</a>
+          </div>
+        </nav>
+      </header>
+
+      <main id="top">
+        <!-- HERO SECTION (Kodegiri.com Balanced Proportions) -->
+        <section class="ami-home-w ami-home-hero-grid">
+          <div class="ami-home-hero-copy">
+            <h1 class="ami-home-h1">
+              Beyond Raw Data.<br>
+              <span style="color:#1D4ED8">Business Intelligence,</span><br>
+              within Reach.
+            </h1>
+            <p style="font-size:16.5px;line-height:1.65;color:#475569;max-width:540px">
+              Move beyond disconnected spreadsheets. <strong style="color:#1D4ED8">AMI Neo</strong> is an AI business
+              intelligence partner that connects your internal company data with live market intelligence to deliver
+              relevant, contextual executive insights.
+            </p>
+            <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:28px;align-items:center">
+              <a href="#perspectives" class="ami-home-btn ami-home-btn-pill-primary ami-home-scroll-link"
+                data-target="perspectives">
+                <span>Explore AMI</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+              <a href="/login" class="ami-home-btn ami-home-btn-pill-outline ami-open-login-btn">Sign In to
+                Workspace</a>
+            </div>
+          </div>
+
+          <!-- HERO SHOWCASE IMAGE -->
+          <div class="ami-home-collage">
+            <img src="/images/hero-showcase.png?v=1.9.3"
+              alt="AMI Neo Chatbot, Executive Summary, 6-Dimension Radar Positioning, and Head-to-Head 8-Parameter Matrix"
+              width="1024" height="682" fetchpriority="high" class="ami-home-hero-img" />
+          </div>
+        </section>
+
+        <!-- ABOVE-THE-FOLD ARCHITECTURE BAND (Matches kodegiri.com OUR CLIENTS / Trusted by Leading Organizations proportion) -->
+        <section aria-label="Core value pillars" class="ami-home-intro-band">
+          <div class="ami-home-w">
+            <div class="ami-home-intro-content">
+              <span class="ami-home-eyebrow">OUR FOUNDATION</span>
+              <h2 class="ami-home-h2" style="margin-bottom:10px">Built for Executive Clarity Across Every Department
+              </h2>
+              <p style="font-size:16px;color:#1E293B;max-width:640px">
+                From financial cashflow and HR workforce analytics to industry peer benchmarking, AMI Neo unifies
+                internal
+                ledgers and external market signals on Web, WhatsApp, Telegram, and LINE.
+              </p>
+              <div class="ami-home-chip-row">
+                <a href="#perspectives" class="ami-home-pill-chip ami-home-scroll-link"
+                  data-target="perspectives">Internal &amp; External Data</a>
+                <a href="#benchmark" class="ami-home-pill-chip ami-home-scroll-link" data-target="benchmark">Comparative
+                  Intelligence</a>
+                <a href="#governance" class="ami-home-pill-chip ami-home-scroll-link"
+                  data-target="governance">Human-in-the-Loop</a>
+                <a href="#governance" class="ami-home-pill-chip ami-home-scroll-link" data-target="governance">Cloud or
+                  On-Premise Appliance</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 1: EDITORIAL LEADERSHIP PERSPECTIVE SWITCHER -->
+        <section id="perspectives" style="background:#F8FAFC;padding-top:72px;padding-bottom:72px">
+          <div class="ami-home-w">
+            <div style="max-width:680px;margin-bottom:36px">
+              <span class="ami-home-eyebrow">Tailored to Every Leadership Seat</span>
+              <h2 class="ami-home-h2">Stop Waiting Days for Cross-Department Spreadsheets</h2>
+              <p style="font-size:17px;color:#334155">
+                Select a leadership role below to see the exact business questions AMI Neo answers in seconds, complete
+                with source verification and three-scenario financial projections.
+              </p>
+            </div>
+
+            <!-- Horizontal Role Tabs -->
+            <div class="ami-home-seat-bar" role="tablist" aria-label="Leadership perspectives">
+              <button type="button" role="tab" aria-selected="true" class="ami-home-seat-btn active" data-seat="ceo">
+                <div>
+                  <div style="font-size:11px;font-weight:700;color:#1D4ED8">01 / EXECUTIVE BOARD</div>
+                  <div style="font-size:15px;font-weight:700;margin-top:4px">Chief Executive &amp; Directors</div>
+                </div>
+                <span style="font-size:12px;font-weight:500;color:#475569">Margin &amp; Peer Position</span>
+              </button>
+
+              <button type="button" role="tab" aria-selected="false" class="ami-home-seat-btn" data-seat="cfo">
+                <div>
+                  <div style="font-size:11px;font-weight:700;color:#1D4ED8">02 / FINANCE &amp; TREASURY</div>
+                  <div style="font-size:15px;font-weight:700;margin-top:4px">CFO &amp; Finance Leaders</div>
+                </div>
+                <span style="font-size:12px;font-weight:500;color:#475569">Cashflow &amp; Receivables</span>
+              </button>
+
+              <button type="button" role="tab" aria-selected="false" class="ami-home-seat-btn" data-seat="hr">
+                <div>
+                  <div style="font-size:11px;font-weight:700;color:#1D4ED8">03 / PEOPLE OPERATIONS</div>
+                  <div style="font-size:15px;font-weight:700;margin-top:4px">HR &amp; Talent Directors</div>
+                </div>
+                <span style="font-size:12px;font-weight:500;color:#475569">Workforce &amp; Payroll</span>
+              </button>
+
+              <button type="button" role="tab" aria-selected="false" class="ami-home-seat-btn" data-seat="sales">
+                <div>
+                  <div style="font-size:11px;font-weight:700;color:#1D4ED8">04 / COMMERCIAL &amp; REVENUE</div>
+                  <div style="font-size:15px;font-weight:700;margin-top:4px">VP of Sales &amp; Account Leads</div>
+                </div>
+                <span style="font-size:12px;font-weight:500;color:#475569">Pipeline &amp; Pricing Power</span>
+              </button>
+
+              <button type="button" role="tab" aria-selected="false" class="ami-home-seat-btn" data-seat="ops">
+                <div>
+                  <div style="font-size:11px;font-weight:700;color:#1D4ED8">05 / SUPPLY CHAIN &amp; PLANT</div>
+                  <div style="font-size:15px;font-weight:700;margin-top:4px">Operations &amp; Inventory Heads</div>
+                </div>
+                <span style="font-size:12px;font-weight:500;color:#475569">Stock &amp; Reorder Point</span>
+              </button>
+            </div>
+
+            <!-- Asymmetric 3-Cell Bento Stage -->
+            <div class="ami-home-brief-stage ami-home-bento-grid">
+              <!-- Bento Cell 1 (Left): Question, Executive Brief & Business Impact -->
+              <div class="ami-home-bento-main">
+                <div>
+                  <h3 class="ami-home-h3" id="ami-brief-title" style="margin-top:0;font-size:22px;margin-bottom:16px">
+                    Company-Wide Margin &amp; Competitive Positioning</h3>
+
+                  <div
+                    style="background:#EFF6FF;border-left:3px solid #1D4ED8;border-radius:0 10px 10px 0;padding:14px 16px;margin-bottom:18px">
+                    <div
+                      style="font-size:11.5px;font-weight:700;color:#1E40AF;text-transform:uppercase;letter-spacing:.04em">
+                      Executive Question</div>
+                    <div id="ami-brief-question" style="font-size:15.5px;font-weight:600;color:#0F172A;margin-top:4px">
+                      "How do our operating margins and collection speed compare against industry peers this quarter?"
+                    </div>
+                  </div>
+
+                  <div
+                    style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+                    <span
+                      style="font-size:12px;font-weight:700;color:#334155;text-transform:uppercase;letter-spacing:.04em">AMI
+                      Neo Executive Brief</span>
+                    <span id="ami-brief-source" class="ami-home-source-clean is-ok">Source: Executive BI &amp; Sector
+                      Benchmark &middot; Updated Today</span>
+                  </div>
+                  <p id="ami-brief-answer" style="font-size:15px;color:#0F172A;line-height:1.65">Net Profit Margin
+                    stands at 12.0% (+2.0% above the 10.0% sector median) and Gross Margin is at 38.6% (+9.4% vs peers).
+                    Receivables collection (DSO) is 52 days (3 days faster than the 55-day benchmark), while labor cost
+                    ratio (37.3%) requires overtime rebalancing.</p>
+                </div>
+
+                <div
+                  style="padding-top:14px;border-top:1px solid #E2E8F0;font-size:14px;color:#334155;line-height:1.55">
+                  <strong style="color:#0F172A">Business Impact:</strong> <span id="ami-brief-outcome">Align board
+                    reviews around verified internal ratios and live industry benchmarks instead of static end-of-month
+                    slide decks.</span>
+                </div>
+              </div>
+
+              <!-- Bento Cells 2 & 3 (Right): Live BI Chart + 3 KPI Tiles -->
+              <div class="ami-home-bento-side">
+                <div class="ami-home-bento-chart">
+                  <div class="ami-home-mini-chart-head">
+                    <span id="ami-seat-chart-title" style="font-size:13px;font-weight:700;color:#0F172A">Margin &amp;
+                      Cost vs Industry Median (%)</span>
+                    <span id="ami-seat-chart-tag" class="ami-home-chart-subtitle">Live BI Visual</span>
+                  </div>
+                  <div id="ami-seat-chart-wrap" class="ami-home-mini-canvas-wrap">
+                    <canvas id="ami-home-seat-chart" aria-label="Role executive chart preview"></canvas>
+                  </div>
+                </div>
+
+                <div class="ami-home-bento-kpis">
+                  <div class="ami-home-kpi-tile">
+                    <div id="ami-m1-label" style="font-size:11.5px;color:#475569;font-weight:600">Net Profit Margin
+                    </div>
+                    <div id="ami-m1-val"
+                      style="font-size:14.5px;line-height:1.35;font-weight:700;color:#0F172A;margin-top:4px">12.0%
+                      (+2.0% vs Peer)</div>
+                  </div>
+                  <div class="ami-home-kpi-tile">
+                    <div id="ami-m2-label" style="font-size:11.5px;color:#475569;font-weight:600">AR Collection (DSO)
+                    </div>
+                    <div id="ami-m2-val"
+                      style="font-size:14.5px;line-height:1.35;font-weight:700;color:#0F172A;margin-top:4px">52 Days
+                      (Optimal)</div>
+                  </div>
+                  <div class="ami-home-kpi-tile">
+                    <div id="ami-m3-label" style="font-size:11.5px;color:#475569;font-weight:600">Next-Quarter Base Case
+                    </div>
+                    <div id="ami-m3-val"
+                      style="font-size:13.5px;line-height:1.35;font-weight:700;color:#1D4ED8;margin-top:4px">Rp
+                      485,000,000 / mo</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 2: EDITORIAL COMPARATIVE INTELLIGENCE LEDGER -->
+        <section id="benchmark"
+          style="background:#FFFFFF;border-top:1px solid #CBD5E1;border-bottom:1px solid #CBD5E1;padding:80px 0">
+          <div class="ami-home-w ami-home-comp-split">
+            <div>
+              <span class="ami-home-eyebrow">Comparative Market Intelligence</span>
+              <h2 class="ami-home-h2">Internal Numbers Only Tell Half the Story</h2>
+              <p style="font-size:16px;color:#334155;margin-bottom:18px">
+                Knowing your net margin is 12.0% is useful. Knowing your industry peer median is 10.0% while your labor
+                cost ratio runs 9 points above peers tells you exactly where to act next.
+              </p>
+              <p style="font-size:16px;color:#334155;margin-bottom:24px">
+                AMI Neo continuously pairs your accounting, HR, and sales records with macroeconomic indicators (USD/IDR
+                exchange rates, benchmark interest rates, inflation, and commodity supply-demand balance sheets) to
+                produce three-scenario projections: <strong>Base Case (50%)</strong>, <strong>Bull Case (25%)</strong>,
+                and <strong>Bear Case (25%)</strong>.
+              </p>
+              <a href="#walkthrough" class="ami-home-btn ami-home-btn-outline ami-home-scroll-link"
+                data-target="walkthrough">Request a Custom Industry Benchmark</a>
+            </div>
+
+            <div class="ami-home-ledger-wrap">
+              <div class="ami-home-dash-head">
+                <div>
+                  <div style="font-weight:700;font-size:15px">Executive BI Dashboard Preview</div>
+                  <div id="ami-dash-sub" style="font-size:12.5px;color:#64748B;margin-top:2px">6-Dimension Competitive
+                    Positioning vs Industry Peer Median</div>
+                </div>
+                <div class="ami-home-dash-tabs" role="tablist" aria-label="Dashboard chart views">
+                  <button type="button" role="tab" aria-selected="true" class="ami-home-dash-tab active"
+                    data-dash="radar">6-Dim Radar</button>
+                  <button type="button" role="tab" aria-selected="false" class="ami-home-dash-tab"
+                    data-dash="scenarios">Scenario Forecast</button>
+                  <button type="button" role="tab" aria-selected="false" class="ami-home-dash-tab"
+                    data-dash="ledger">Benchmark Ledger</button>
+                </div>
+              </div>
+
+              <div id="ami-dash-chart-panel" class="ami-home-dash-panel">
+                <div class="ami-home-dash-canvas-wrap">
+                  <canvas id="ami-home-bench-chart" aria-label="Interactive BI dashboard chart preview"></canvas>
+                </div>
+                <div class="ami-home-dash-caption">
+                  <span id="ami-dash-foot-left">Hover any data point to inspect Company Actual vs Industry Peer
+                    values.</span>
+                  <span class="ami-home-source-clean is-ok">Interactive BI Preview</span>
+                </div>
+              </div>
+
+              <div id="ami-dash-ledger-panel" style="display:none">
+                <table class="ami-home-ledger-table" aria-label="Executive Benchmark Comparison">
+                  <thead>
+                    <tr>
+                      <th>Executive KPI</th>
+                      <th>Company Actual</th>
+                      <th>Industry Median</th>
+                      <th>Executive Signal</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Net Profit Margin</strong></td>
+                      <td>12.0%</td>
+                      <td>10.0%</td>
+                      <td><span class="ami-home-tag ami-home-tag-ok">+2.0% Outperforming</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Gross Profit Margin</strong></td>
+                      <td>38.6%</td>
+                      <td>29.2%</td>
+                      <td><span class="ami-home-tag ami-home-tag-ok">+9.4% Pricing Strength</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Receivables Collection (DSO)</strong></td>
+                      <td>52 days</td>
+                      <td>55 days</td>
+                      <td><span class="ami-home-tag ami-home-tag-ok">3 Days Faster Cash Cycle</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Labor-to-Revenue Ratio</strong></td>
+                      <td>37.3%</td>
+                      <td>28.3%</td>
+                      <td><span class="ami-home-tag ami-home-tag-crit">Review Overtime Allocation</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Next-Quarter Cashflow Outlook</strong></td>
+                      <td>Rp 485M (Base)</td>
+                      <td>Rp 410M (Bear Floor)</td>
+                      <td><span class="ami-home-tag">85% Confidence Band</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 3: GOVERNANCE PHOTO-BACKED SPLIT -->
+        <section id="governance" class="ami-home-gov-section">
+          <div class="ami-home-w ami-home-gov-split">
+            <div>
+              <span style="display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#60A5FA;margin-bottom:10px">Enterprise Governance</span>
+              <h2 class="ami-home-h2" style="color:#FFFFFF">Built for Boardroom <span style="color:#60A5FA">Accountability</span></h2>
+              <p style="font-size:16px;color:#E2E8F0;line-height:1.65">
+                Every answer in AMI Neo respects your organizational hierarchy, cites its source record, and keeps
+                sensitive company data within your chosen <strong style="color:#60A5FA;font-weight:600">deployment boundary</strong>.
+              </p>
+            </div>
+
+            <div class="ami-home-gov-stack">
+              <div class="ami-home-gov-row">
+                <div class="ami-home-gov-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+                </div>
+                <div>
+                  <h3 class="ami-home-h3" style="color:#FFFFFF;font-size:16.5px;margin-bottom:3px">Role-Aligned Confidentiality</h3>
+                  <p style="font-size:13.5px;color:#CBD5E1;line-height:1.5;margin:0">Sales leaders see pipelines and pricing; payroll and salary figures stay strictly restricted to HR, Finance, and Directors.</p>
+                </div>
+              </div>
+
+              <div class="ami-home-gov-row">
+                <div class="ami-home-gov-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15l2 2 4-4"/></svg>
+                </div>
+                <div>
+                  <h3 class="ami-home-h3" style="color:#FFFFFF;font-size:16.5px;margin-bottom:3px">Answers Backed by Named Sources</h3>
+                  <p style="font-size:13.5px;color:#CBD5E1;line-height:1.5;margin:0">Every figure cites its underlying ledger or official SOP document, and AMI states plainly when a record does not exist.</p>
+                </div>
+              </div>
+
+              <div class="ami-home-gov-row">
+                <div class="ami-home-gov-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                </div>
+                <div>
+                  <h3 class="ami-home-h3" style="color:#FFFFFF;font-size:16.5px;margin-bottom:3px">Instant Briefings on Web, WhatsApp, Telegram &amp; LINE</h3>
+                  <p style="font-size:13.5px;color:#CBD5E1;line-height:1.5;margin:0">Receive financial summaries, overdue alerts, and calendar coordination in everyday chat channels with human approval.</p>
+                </div>
+              </div>
+
+              <div class="ami-home-gov-row">
+                <div class="ami-home-gov-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+                </div>
+                <div>
+                  <h3 class="ami-home-h3" style="color:#FFFFFF;font-size:16.5px;margin-bottom:3px">Cloud Hosted or On-Premise Office Appliance</h3>
+                  <p style="font-size:13.5px;color:#CBD5E1;line-height:1.5;margin:0">Roll out on dedicated cloud infrastructure or run a compact on-premise appliance inside your office LAN 24/7.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 4: AMI NEO AGENTIC BI, DECISION & OUTCOME SYSTEM (BENTO GRID) -->
+        <section id="outcome-system" style="background:#F8FAFC;border-top:1px solid #E2E8F0;border-bottom:1px solid #E2E8F0;padding:80px 0">
+          <div class="ami-home-w">
+            <div style="max-width:700px;margin-bottom:28px">
+              <span class="ami-home-eyebrow">AMI NEO ARCHITECTURE</span>
+              <h2 class="ami-home-h2">From Data Reporting to Measured Business Outcomes</h2>
+              <p style="font-size:16.5px;color:#334155">
+                AMI Neo evolves beyond conventional reporting tools into an end-to-end system connecting operational data, strategic executive decisions, and verified ROI.
+              </p>
+            </div>
+
+            <div class="ami-home-stage-list" role="tablist" aria-label="AMI Neo architecture stages">
+              <button type="button" role="tab" aria-selected="false" class="ami-home-stage-btn" data-stage="bi">
+                <div style="font-size:11px;font-weight:700;color:#1D4ED8;letter-spacing:.05em">01 / BUSINESS INTELLIGENCE</div>
+                <div style="font-size:16px;font-weight:700;color:#0F172A">Diagnose Context &amp; Anomalies</div>
+                <span style="font-size:12.5px;color:#475569">ERP, CRM &amp; HRIS live insights</span>
+              </button>
+
+              <button type="button" role="tab" aria-selected="false" class="ami-home-stage-btn" data-stage="decision">
+                <div style="font-size:11px;font-weight:700;color:#1D4ED8;letter-spacing:.05em">02 / DECISION SUPPORT SYSTEM</div>
+                <div style="font-size:16px;font-weight:700;color:#0F172A">Prioritize Root Causes &amp; Actions</div>
+                <span style="font-size:12.5px;color:#475569">Urgency ranking &amp; playbook</span>
+              </button>
+
+              <button type="button" role="tab" aria-selected="true" class="ami-home-stage-btn active" data-stage="outcome">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%">
+                  <span style="font-size:11px;font-weight:700;color:#1D4ED8;letter-spacing:.05em">03 / OUTCOME SYSTEM</span>
+                  <span class="ami-home-source-clean is-ok" style="font-size:10.5px;padding:2px 8px">Core Differentiator</span>
+                </div>
+                <div style="font-size:16px;font-weight:700;color:#0F172A">Track Baseline, ROI &amp; Impact</div>
+                <span style="font-size:12.5px;color:#475569">Baseline vs 60-day monitoring</span>
+              </button>
+            </div>
+
+            <div class="ami-home-outcome-split">
+              <div class="ami-home-outcome-panel" id="ami-outcome-panel">
+                <div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+                    <span id="ami-out-eyebrow" style="font-size:12px;font-weight:700;color:#1D4ED8;text-transform:uppercase;letter-spacing:.04em">STAGE 03 OF 03 &middot; CLOSED-LOOP OUTCOME SCORECARD</span>
+                    <span id="ami-out-status" class="ami-home-source-clean is-ok">Active Monitoring &middot; Week 4</span>
+                  </div>
+                  <h3 class="ami-home-h3" id="ami-out-title" style="font-size:22px;margin-bottom:12px">Measurable Margin &amp; Workforce Impact Tracking</h3>
+                  <p id="ami-out-desc" style="font-size:15px;color:#334155;line-height:1.65">Most AI initiatives stall right after deployment. AMI Neo measures every recommended intervention from initial operational baseline to verified financial savings.</p>
+                </div>
+
+                <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-left:3px solid #1D4ED8;border-radius:10px;padding:14px 16px;font-size:14px;color:#0F172A;line-height:1.55">
+                  <strong style="color:#1D4ED8">Closed-Loop Guarantee:</strong> <span id="ami-out-takeaway">Prove business value after go-live with audited baseline vs target metrics instead of stopping at static AI insights.</span>
+                </div>
+              </div>
+
+              <div class="ami-home-outcome-side">
+                <div class="ami-home-outcome-grid" id="ami-out-cards">
+                  <div class="ami-home-outcome-card">
+                    <div style="font-size:11.5px;color:#64748B;font-weight:600">Initial Baseline</div>
+                    <div style="font-size:20px;font-weight:700;color:#0F172A;margin-top:4px;font-variant-numeric:tabular-nums">37.3% Ratio</div>
+                    <div style="font-size:12px;color:#475569;margin-top:2px">Labor-to-Revenue pre-action</div>
+                  </div>
+                  <div class="ami-home-outcome-card">
+                    <div style="font-size:11.5px;color:#64748B;font-weight:600">60-Day Target</div>
+                    <div style="font-size:20px;font-weight:700;color:#0F172A;margin-top:4px;font-variant-numeric:tabular-nums">30.5% Goal</div>
+                    <div style="font-size:12px;color:#475569;margin-top:2px">-6.8 pts margin recovery</div>
+                  </div>
+                  <div class="ami-home-outcome-card">
+                    <div style="font-size:11.5px;color:#64748B;font-weight:600">Estimated Financial ROI</div>
+                    <div style="font-size:20px;font-weight:700;color:#1D4ED8;margin-top:4px;font-variant-numeric:tabular-nums">+Rp 42M / mo</div>
+                    <div style="font-size:12px;color:#475569;margin-top:2px">Recurring operating savings</div>
+                  </div>
+                  <div class="ami-home-outcome-card">
+                    <div style="font-size:11.5px;color:#64748B;font-weight:600">Outcome Monitoring</div>
+                    <div style="font-size:20px;font-weight:700;color:#15803D;margin-top:4px;font-variant-numeric:tabular-nums">32.8% (Week 4)</div>
+                    <div style="font-size:12px;color:#475569;margin-top:2px">66% progress toward target</div>
+                  </div>
+                </div>
+
+                <div class="ami-home-outcome-prog-tile">
+                  <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:600;color:#334155">
+                    <span id="ami-out-prog-label">Outcome Trajectory Progress</span>
+                    <span id="ami-out-prog-val" style="color:#1D4ED8;font-variant-numeric:tabular-nums">66% Verified Impact</span>
+                  </div>
+                  <div class="ami-home-outcome-track">
+                    <div id="ami-out-prog-bar" class="ami-home-outcome-fill" style="width:66%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 5: EXECUTIVE WALKTHROUGH -->
+        <section id="walkthrough" class="ami-home-w" style="padding-top:80px;padding-bottom:80px">
+          <div class="ami-home-walkthrough-box">
+            <div>
+              <span class="ami-home-eyebrow">Executive Walkthrough</span>
+              <h2 class="ami-home-h2">See AMI Neo Working with Your Business Scenarios</h2>
+              <p style="font-size:16px;color:#334155;margin-bottom:24px">
+                Book a 30-minute session with the Kodegiri team. We will walk through live executive Q&amp;A, industry
+                benchmarking tailored to your sector, and the deployment option that fits your organization.
+              </p>
+
+              <div style="border-top:1px solid #E2E8F0;padding-top:20px;margin-top:20px">
+                <div
+                  style="font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#475569;margin-bottom:12px">
+                  Session Agenda</div>
+                <ul
+                  style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:14.5px;color:#334155">
+                  <li>Live Q&amp;A across financial, HR, commercial, and inventory metrics</li>
+                  <li>Industry peer benchmarking tailored to your company sector</li>
+                  <li>Role-based governance and Cloud or On-Premise deployment fit</li>
+                </ul>
+              </div>
+            </div>
+
+            <div style="background:#F8FAFC;border:1px solid #CBD5E1;border-radius:16px;padding:28px">
+              <h3 class="ami-home-h3" style="margin-bottom:6px">Book a Live Walkthrough</h3>
+              <p style="font-size:14px;color:#334155;margin-bottom:20px">Tell us about your team and primary focus area.
+              </p>
+
+              <form id="ami-walkthrough-form" novalidate>
+                <div class="ami-home-field">
+                  <label class="ami-home-label" for="ami-demo-name">Full Name</label>
+                  <input id="ami-demo-name" class="ami-home-input" type="text" placeholder="Your Name" required />
+                </div>
+
+                <div class="ami-home-field">
+                  <label class="ami-home-label" for="ami-demo-email">Work Email</label>
+                  <input id="ami-demo-email" class="ami-home-input" type="email" placeholder="name@company.com"
+                    required />
+                </div>
+
+                <div class="ami-home-field">
+                  <label class="ami-home-label" for="ami-demo-company">Company Name</label>
+                  <input id="ami-demo-company" class="ami-home-input" type="text" placeholder="Your Organization"
+                    required />
+                </div>
+
+                <div class="ami-home-field">
+                  <label class="ami-home-label" for="ami-demo-industry">Industry Sector</label>
+                  <select id="ami-demo-industry" class="ami-home-input">
+                    <option value="Manufacturing & Industrial">Manufacturing &amp; Industrial</option>
+                    <option value="Retail, FMCG & Distribution">Retail, FMCG &amp; Distribution</option>
+                    <option value="Financial Services & Banking">Financial Services &amp; Banking</option>
+                    <option value="Healthcare & Pharmaceuticals">Healthcare &amp; Pharmaceuticals</option>
+                    <option value="Energy, Mining & Infrastructure">Energy, Mining &amp; Infrastructure</option>
+                    <option value="Technology, SaaS & Telecommunications">Technology, SaaS &amp; Telecommunications
+                    </option>
+                    <option value="Logistics & Supply Chain">Logistics &amp; Supply Chain</option>
+                    <option value="Government & Public Sector">Government &amp; Public Sector</option>
+                    <option value="Hospitality, Property & Services">Hospitality, Property &amp; Services</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+
+                <div class="ami-home-field">
+                  <label class="ami-home-label" for="ami-demo-focus">Primary Priority</label>
+                  <select id="ami-demo-focus" class="ami-home-input">
+                    <option value="Executive BI & Financial Cashflow">Executive BI &amp; Financial Cashflow</option>
+                    <option value="HRIS, Workforce & Payroll Analytics">HRIS, Workforce &amp; Payroll Analytics</option>
+                    <option value="Sales Pipeline & Pricing Strategy">Sales Pipeline &amp; Pricing Strategy</option>
+                    <option value="On-Premise Appliance Deployment">On-Premise Office Appliance Deployment</option>
+                  </select>
+                </div>
+
+                <div class="ami-home-field">
+                  <label class="ami-home-label" for="ami-demo-message">Message</label>
+                  <textarea id="ami-demo-message" class="ami-home-input" rows="3"
+                    placeholder="Share your use case, team size, or preferred walkthrough schedule..."></textarea>
+                </div>
+
+                <div id="ami-demo-feedback" style="display:none" role="status" aria-live="polite"></div>
+
+                <div style="margin-top:16px">
+                  <button type="submit" class="ami-home-btn ami-home-btn-primary" id="ami-demo-submit-btn"
+                    style="width:100%">
+                    Book Walkthrough
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer style="border-top:1px solid #CBD5E1;background:#FFFFFF">
+        <div class="ami-home-w"
+          style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:24px;padding-bottom:24px;font-size:14px;color:#334155">
+          <div>
+            <strong>AMI Neo by Kodegiri</strong> &middot; Agentic Management &amp; Business Intelligence
+          </div>
+          <div style="display:flex;gap:20px;flex-wrap:wrap;align-items:center">
+            <a href="#perspectives" class="ami-home-scroll-link ami-home-footer-link"
+              data-target="perspectives">Leadership Decisions</a>
+            <a href="#benchmark" class="ami-home-scroll-link ami-home-footer-link" data-target="benchmark">Market
+              Benchmark</a>
+            <a href="#governance" class="ami-home-scroll-link ami-home-footer-link"
+              data-target="governance">Governance</a>
+            <span>&copy; 2026 Kodegiri</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-messaging-compat.js" defer></script>
+  <script src="/js/app.js?v=2.4.1" defer></script>
+</body>
+
+</html>

@@ -1,0 +1,7 @@
+tools/ 
+*.exe 
+*.exe 
+tools/ 
+venv/ 
+__pycache__/ 
+github-release/ 

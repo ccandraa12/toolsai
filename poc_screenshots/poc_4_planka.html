@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{background:#0b1020;color:#d7e0ea;font-family:Consolas,'Courier New',monospace;margin:0;padding:28px}
+h1{color:#7dd3fc;font-size:22px;margin:0 0 4px} h2{color:#f9a8d4;font-size:15px;margin:22px 0 6px;border-bottom:1px solid #21304a;padding-bottom:4px}
+.sub{color:#94a3b8;font-size:13px;margin-bottom:16px}
+pre{background:#050a14;border:1px solid #1e2c44;border-radius:8px;padding:12px;white-space:pre-wrap;word-break:break-word;font-size:12.5px;line-height:1.45;margin:6px 0}
+.cmd{color:#facc15} .out{color:#a7f3d0} .fail{color:#fca5a5;font-weight:bold} .pass{color:#86efac;font-weight:bold}
+.badge{color:#fff;padding:2px 10px;border-radius:6px;font-weight:bold;font-size:12px}
+.ok{color:#0b1020;background:#22c55e;padding:2px 10px;border-radius:6px;font-weight:bold;font-size:12px}
+.meta{color:#64748b;font-size:12px;margin-top:18px}
+.note{color:#fbbf24}
+</style></head><body>
+<h1>PoC #4 - PLANKA 2.1.1 rentan path traversal (komponen rentan, butuh akun)</h1>
+<div class="sub"><span class="badge" style="background:#dc2626">HIGH</span> <span class="ok">VALIDATED</span> &nbsp; Target: project.kodegiri.com &nbsp; | &nbsp; 2026-12-12 14:53:52 UTC</div>
+<h2>4. Bukti PLANKA 2.1.1 = versi rentan path traversal (GHSA-8jqr-gh78-qjp7)</h2><pre><span class="cmd"># GET /api/bootstrap  (versi instance)</span>
+<span class="out">HTTP 200  (431 ms)
+{&quot;item&quot;:{&quot;oidc&quot;:null,&quot;termsLanguages&quot;:[&quot;de-DE&quot;,&quot;en-US&quot;],&quot;version&quot;:&quot;2.1.1&quot;}}</span></pre><pre><span class="cmd"># GET /user-avatars/test.png  (static route, tanpa token)</span>
+<span class="out">HTTP 401  (166 ms)
+Unauthorized</span></pre><pre><span class="cmd"># Advisory GHSA-8jqr-gh78-qjp7 (GitHub)</span>
+<span class="out">GHSA-8jqr-gh78-qjp7 | medium | Path traversal in JWT-protected static file routes allows authenticated arbitrary file read
+vulnerable_range=2.1.1  patched=2.2.1
+### Summary
+The JWT-protected static file routes (`/user-avatars/*`, `/background-images/*`,
+`/favicons/*`) joined attacker-controlled path segments into the upload storage
+path without ensuring the resolved path stayed within the uploads root. An
+authenticated user could use path traversal sequences to read arbitrary files
+readable by the PLANKA process, including configuration and secrets
+(e.g. `.env`).
+
+##</span></pre><pre class="note">Versi terpasang 2.1.1 = persis versi yang kena path traversal pada /user-avatars|background-images|favicons.
+Fixed di 2.2.1. Eksploitasi penuh butuh akun (JWT cookie accessToken); secret instance bukan default (forge ditolak 401),
+maka status: KONFIRMASI KOMPONEN RENTAN, eksekusi penuh butuh kredensial.</pre>
+<div class="meta">Evidence captured live by automated tester (curl/urllib). Response bodies may be truncated. Report: SUBMISSION_REPORT.md</div>
+</body></html>

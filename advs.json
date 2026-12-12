@@ -1,0 +1,451 @@
+[
+  {
+    "ghsa_id": "GHSA-8jqr-gh78-qjp7",
+    "cve_id": null,
+    "url": "https://api.github.com/repos/plankanban/planka/security-advisories/GHSA-8jqr-gh78-qjp7",
+    "html_url": "https://github.com/plankanban/planka/security/advisories/GHSA-8jqr-gh78-qjp7",
+    "summary": "Path traversal in JWT-protected static file routes allows authenticated arbitrary file read",
+    "description": "### Summary\r\nThe JWT-protected static file routes (`/user-avatars/*`, `/background-images/*`,\r\n`/favicons/*`) joined attacker-controlled path segments into the upload storage\r\npath without ensuring the resolved path stayed within the uploads root. An\r\nauthenticated user could use path traversal sequences to read arbitrary files\r\nreadable by the PLANKA process, including configuration and secrets\r\n(e.g. `.env`).\r\n\r\n### Impact\r\nAny authenticated user (any valid access token) could read arbitrary files on\r\nthe server filesystem via the affected routes. This is an information-disclosure\r\nissue (arbitrary file read); it does not by itself allow writing or modifying\r\nfiles. Only the local file storage backend is affected — S3-backed storage uses\r\nobject keys and is not affected.\r\n\r\n### Affected versions\r\nPLANKA `<= 2.1.1`.\r\n\r\n### Patched versions\r\nFixed in **PLANKA 2.2.1**.\r\n\r\n### Mitigation\r\nUpdate to 2.2.1. Security fixes are released in the current version.\r\n\r\n### Technical detail\r\nThe fix enforces path containment at two levels in the local file manager:\r\na lexical check (resolving the path and rejecting anything outside the uploads\r\nroot) applied to all operations, and a physical check (resolving symlinks on\r\nread) on the single path that serves user-controlled segments. Requests that\r\nresolve outside the uploads root now return 404.\r\n\r\n### Credit\r\nReported responsibly by [Alpastx](https://github.com/Alpastx). Thank you.\r\n",
+    "severity": "medium",
+    "author": null,
+    "publisher": {
+      "login": "daniel-hiller",
+      "id": 46579393,
+      "node_id": "MDQ6VXNlcjQ2NTc5Mzkz",
+      "avatar_url": "https://avatars.githubusercontent.com/u/46579393?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/daniel-hiller",
+      "html_url": "https://github.com/daniel-hiller",
+      "followers_url": "https://api.github.com/users/daniel-hiller/followers",
+      "following_url": "https://api.github.com/users/daniel-hiller/following{/other_user}",
+      "gists_url": "https://api.github.com/users/daniel-hiller/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/daniel-hiller/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/daniel-hiller/subscriptions",
+      "organizations_url": "https://api.github.com/users/daniel-hiller/orgs",
+      "repos_url": "https://api.github.com/users/daniel-hiller/repos",
+      "events_url": "https://api.github.com/users/daniel-hiller/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/daniel-hiller/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "identifiers": [
+      {
+        "value": "GHSA-8jqr-gh78-qjp7",
+        "type": "GHSA"
+      }
+    ],
+    "state": "published",
+    "created_at": null,
+    "updated_at": "2026-08-10T14:56:32Z",
+    "published_at": "2026-08-10T14:56:32Z",
+    "closed_at": null,
+    "withdrawn_at": null,
+    "submission": null,
+    "vulnerabilities": [
+      {
+        "package": {
+          "ecosystem": "planka",
+          "name": ""
+        },
+        "vulnerable_version_range": "2.1.1",
+        "patched_versions": "2.2.1",
+        "vulnerable_functions": [
+
+        ]
+      }
+    ],
+    "cvss_severities": {
+      "cvss_v3": {
+        "vector_string": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
+        "score": 6.5
+      },
+      "cvss_v4": {
+        "vector_string": null,
+        "score": null
+      }
+    },
+    "cwes": [
+      {
+        "cwe_id": "CWE-22",
+        "name": "Improper Limitation of a Pathname to a Restricted Directory"
+      }
+    ],
+    "cwe_ids": [
+      "CWE-22"
+    ],
+    "credits": [
+      {
+        "login": "Alpastx",
+        "type": "finder"
+      }
+    ],
+    "credits_detailed": [
+      {
+        "user": {
+          "login": "Alpastx",
+          "id": 93777011,
+          "node_id": "U_kgDOBZbscw",
+          "avatar_url": "https://avatars.githubusercontent.com/u/93777011?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/Alpastx",
+          "html_url": "https://github.com/Alpastx",
+          "followers_url": "https://api.github.com/users/Alpastx/followers",
+          "following_url": "https://api.github.com/users/Alpastx/following{/other_user}",
+          "gists_url": "https://api.github.com/users/Alpastx/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/Alpastx/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/Alpastx/subscriptions",
+          "organizations_url": "https://api.github.com/users/Alpastx/orgs",
+          "repos_url": "https://api.github.com/users/Alpastx/repos",
+          "events_url": "https://api.github.com/users/Alpastx/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/Alpastx/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "type": "finder",
+        "state": "accepted"
+      }
+    ],
+    "collaborating_users": null,
+    "collaborating_teams": null,
+    "private_fork": null,
+    "comments": 0,
+    "cvss": {
+      "vector_string": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
+      "score": 6.5
+    }
+  },
+  {
+    "ghsa_id": "GHSA-4mrp-ccp3-78wp",
+    "cve_id": null,
+    "url": "https://api.github.com/repos/plankanban/planka/security-advisories/GHSA-4mrp-ccp3-78wp",
+    "html_url": "https://github.com/plankanban/planka/security/advisories/GHSA-4mrp-ccp3-78wp",
+    "summary": "Unrestricted outgoing proxy exposes server in host-network deployments",
+    "description": "### Impact\r\n\r\nThe outgoing proxy feature in PLANKA can create a fully open HTTP proxy when deployed with host networking (`network_mode: host`). In this configuration, the Squid proxy binds to all interfaces instead of localhost, allowing any external party to relay requests through the server.\r\n\r\nThis can result in the server being abused to relay large volumes of HTTP traffic, including DDoS amplification or anonymized proxying. No user data or credentials are exposed, the vulnerability affects the server's network egress only.\r\n\r\nThe root cause is that the Squid proxy binds to all interfaces by default, combined with a fallback `http_access allow all` rule that does not restrict source IPs, and a default configuration that always starts the proxy.\r\n\r\n### Patches\r\n\r\nThis issue has been mitigated by:\r\n\r\n- Binding the Squid proxy explicitly to localhost, preventing external access\r\n- Adding a source restriction ACL so that only processes on 127.0.0.1 can use the proxy\r\n- Keeping the fallback allow-all rule local-only, maintaining internal functionality while preventing exposure\r\n\r\nUsers should update to **PLANKA `>= 2.0.3`**.\r\n\r\n### References\r\n\r\n- Reported by Luke via responsible disclosure\r\n",
+    "severity": "high",
+    "author": null,
+    "publisher": {
+      "login": "meltyshev",
+      "id": 5564188,
+      "node_id": "MDQ6VXNlcjU1NjQxODg=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/5564188?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/meltyshev",
+      "html_url": "https://github.com/meltyshev",
+      "followers_url": "https://api.github.com/users/meltyshev/followers",
+      "following_url": "https://api.github.com/users/meltyshev/following{/other_user}",
+      "gists_url": "https://api.github.com/users/meltyshev/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/meltyshev/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/meltyshev/subscriptions",
+      "organizations_url": "https://api.github.com/users/meltyshev/orgs",
+      "repos_url": "https://api.github.com/users/meltyshev/repos",
+      "events_url": "https://api.github.com/users/meltyshev/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/meltyshev/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "identifiers": [
+      {
+        "value": "GHSA-4mrp-ccp3-78wp",
+        "type": "GHSA"
+      }
+    ],
+    "state": "published",
+    "created_at": null,
+    "updated_at": "2026-03-01T15:55:41Z",
+    "published_at": "2026-03-01T15:55:41Z",
+    "closed_at": null,
+    "withdrawn_at": null,
+    "submission": null,
+    "vulnerabilities": [
+      {
+        "package": {
+          "ecosystem": "",
+          "name": "planka"
+        },
+        "vulnerable_version_range": "< 2.0.3",
+        "patched_versions": "2.0.3",
+        "vulnerable_functions": [
+
+        ]
+      }
+    ],
+    "cvss_severities": {
+      "cvss_v3": {
+        "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "score": 7.5
+      },
+      "cvss_v4": {
+        "vector_string": null,
+        "score": null
+      }
+    },
+    "cwes": [
+
+    ],
+    "cwe_ids": [
+
+    ],
+    "credits": [
+
+    ],
+    "credits_detailed": [
+
+    ],
+    "collaborating_users": null,
+    "collaborating_teams": null,
+    "private_fork": null,
+    "comments": 0,
+    "cvss": {
+      "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "score": 7.5
+    }
+  },
+  {
+    "ghsa_id": "GHSA-c7mq-8hrx-524h",
+    "cve_id": null,
+    "url": "https://api.github.com/repos/plankanban/planka/security-advisories/GHSA-c7mq-8hrx-524h",
+    "html_url": "https://github.com/plankanban/planka/security/advisories/GHSA-c7mq-8hrx-524h",
+    "summary": "Blind SSRF in outbound request features",
+    "description": "### Impact\r\n\r\nMultiple Server-Side Request Forgery (SSRF) vulnerabilities were identified in PLANKA components that perform server-side outbound HTTP requests, including:\r\n\r\n- SMTP connections when configured via the UI\r\n- Webhook delivery\r\n- Apprise-based notifications\r\n- Link attachment favicon fetching\r\n\r\nAn authenticated user could cause the PLANKA backend to initiate HTTP requests to attacker-controlled or internal network destinations. While the vulnerability is blind (no response body is returned to the user, and the request method/body cannot be meaningfully altered), it can still be abused to:\r\n\r\n- Probe and map internal network services\r\n- Determine reachability of internal hosts\r\n- Potentially interact with internal services depending on deployment\r\n- Bypass expected network egress restrictions across multiple outbound features\r\n\r\nThe root cause was insufficient controls and validation on outbound network requests triggered from user-supplied configuration.\r\n\r\n### Patches\r\n\r\nThis issue has been mitigated by introducing a configurable outgoing HTTP proxy for all server-side egress, which is enabled by default in the official Docker image.\r\n\r\nThis allows administrators to centrally control and restrict outbound traffic by:\r\n\r\n- Blocking or allowlisting IP ranges (e.g., private networks and cloud metadata services)\r\n- Blocking or allowlisting specific hostnames or domains\r\n- Applying consistent egress policies across all outgoing requests\r\n\r\nUsers should update to **PLANKA `>= 2.0.0`**.\r\n\r\n### References\r\n\r\n- SSRF vulnerability: [CWE-918](https://cwe.mitre.org/data/definitions/918.html)\r\n- Reported by @reasoningsec via responsible disclosure\r\n",
+    "severity": "medium",
+    "author": null,
+    "publisher": {
+      "login": "meltyshev",
+      "id": 5564188,
+      "node_id": "MDQ6VXNlcjU1NjQxODg=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/5564188?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/meltyshev",
+      "html_url": "https://github.com/meltyshev",
+      "followers_url": "https://api.github.com/users/meltyshev/followers",
+      "following_url": "https://api.github.com/users/meltyshev/following{/other_user}",
+      "gists_url": "https://api.github.com/users/meltyshev/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/meltyshev/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/meltyshev/subscriptions",
+      "organizations_url": "https://api.github.com/users/meltyshev/orgs",
+      "repos_url": "https://api.github.com/users/meltyshev/repos",
+      "events_url": "https://api.github.com/users/meltyshev/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/meltyshev/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "identifiers": [
+      {
+        "value": "GHSA-c7mq-8hrx-524h",
+        "type": "GHSA"
+      }
+    ],
+    "state": "published",
+    "created_at": null,
+    "updated_at": "2026-02-10T14:23:39Z",
+    "published_at": "2026-02-10T14:23:39Z",
+    "closed_at": null,
+    "withdrawn_at": null,
+    "submission": null,
+    "vulnerabilities": [
+      {
+        "package": {
+          "ecosystem": "",
+          "name": "planka"
+        },
+        "vulnerable_version_range": "< 2.0.0",
+        "patched_versions": "2.0.0",
+        "vulnerable_functions": [
+
+        ]
+      }
+    ],
+    "cvss_severities": {
+      "cvss_v3": {
+        "vector_string": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N",
+        "score": 5.4
+      },
+      "cvss_v4": {
+        "vector_string": null,
+        "score": null
+      }
+    },
+    "cwes": [
+      {
+        "cwe_id": "CWE-918",
+        "name": "Server-Side Request Forgery"
+      }
+    ],
+    "cwe_ids": [
+      "CWE-918"
+    ],
+    "credits": [
+      {
+        "login": "reasoningsec",
+        "type": "reporter"
+      }
+    ],
+    "credits_detailed": [
+      {
+        "user": {
+          "login": "reasoningsec",
+          "id": 252887478,
+          "node_id": "U_kgDODxLBtg",
+          "avatar_url": "https://avatars.githubusercontent.com/u/252887478?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/reasoningsec",
+          "html_url": "https://github.com/reasoningsec",
+          "followers_url": "https://api.github.com/users/reasoningsec/followers",
+          "following_url": "https://api.github.com/users/reasoningsec/following{/other_user}",
+          "gists_url": "https://api.github.com/users/reasoningsec/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/reasoningsec/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/reasoningsec/subscriptions",
+          "organizations_url": "https://api.github.com/users/reasoningsec/orgs",
+          "repos_url": "https://api.github.com/users/reasoningsec/repos",
+          "events_url": "https://api.github.com/users/reasoningsec/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/reasoningsec/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "type": "reporter",
+        "state": "accepted"
+      }
+    ],
+    "collaborating_users": null,
+    "collaborating_teams": null,
+    "private_fork": null,
+    "comments": 0,
+    "cvss": {
+      "vector_string": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N",
+      "score": 5.4
+    }
+  },
+  {
+    "ghsa_id": "GHSA-3w2q-2j6j-r5jq",
+    "cve_id": null,
+    "url": "https://api.github.com/repos/plankanban/planka/security-advisories/GHSA-3w2q-2j6j-r5jq",
+    "html_url": "https://github.com/plankanban/planka/security/advisories/GHSA-3w2q-2j6j-r5jq",
+    "summary": "Stored XSS via file attachment titles",
+    "description": "### Impact\r\n\r\nAttackers can inject malicious JavaScript by renaming a file attachment title with a crafted payload. When another user views the attachment in the gallery in PLANKA's UI, the payload executes in their browser context.\r\n\r\nThe root cause lies in the upstream dependency [`react-photoswipe-gallery`](https://github.com/dromru/react-photoswipe-gallery/blob/faace4191c5e4fa058579c147973f7401c99fe0d/src/gallery.tsx#L178), which uses `innerHTML` to set content from the `caption` attribute without sanitization. We are contacting the maintainers to encourage a fix upstream.\r\n\r\n### Patches\r\n\r\nThe issue has been mitigated in PLANKA by patching `react-photoswipe-gallery` to use `textContent` instead of `innerHTML`.\r\n\r\nUsers should update to **PLANKA `>= 1.26.3` or `>= 2.0.0-rc.4`**.\r\n\r\n### References\r\n\r\n- Vulnerable code in `react-photoswipe-gallery`: [src/gallery.tsx#L178](https://github.com/dromru/react-photoswipe-gallery/blob/faace4191c5e4fa058579c147973f7401c99fe0d/src/gallery.tsx#L178)\r\n- Stored XSS vulnerability: [CWE-79](https://cwe.mitre.org/data/definitions/79.html)\r\n- Reported by @AmjadAlii via responsible disclosure",
+    "severity": "high",
+    "author": null,
+    "publisher": {
+      "login": "meltyshev",
+      "id": 5564188,
+      "node_id": "MDQ6VXNlcjU1NjQxODg=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/5564188?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/meltyshev",
+      "html_url": "https://github.com/meltyshev",
+      "followers_url": "https://api.github.com/users/meltyshev/followers",
+      "following_url": "https://api.github.com/users/meltyshev/following{/other_user}",
+      "gists_url": "https://api.github.com/users/meltyshev/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/meltyshev/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/meltyshev/subscriptions",
+      "organizations_url": "https://api.github.com/users/meltyshev/orgs",
+      "repos_url": "https://api.github.com/users/meltyshev/repos",
+      "events_url": "https://api.github.com/users/meltyshev/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/meltyshev/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "identifiers": [
+      {
+        "value": "GHSA-3w2q-2j6j-r5jq",
+        "type": "GHSA"
+      }
+    ],
+    "state": "published",
+    "created_at": null,
+    "updated_at": "2026-02-09T10:25:51Z",
+    "published_at": "2025-09-04T12:40:27Z",
+    "closed_at": null,
+    "withdrawn_at": null,
+    "submission": null,
+    "vulnerabilities": [
+      {
+        "package": {
+          "ecosystem": "",
+          "name": "planka"
+        },
+        "vulnerable_version_range": "< 1.26.3",
+        "patched_versions": "1.26.3",
+        "vulnerable_functions": [
+
+        ]
+      },
+      {
+        "package": {
+          "ecosystem": "",
+          "name": "planka"
+        },
+        "vulnerable_version_range": "< 2.0.0-rc.4",
+        "patched_versions": "2.0.0-rc.4",
+        "vulnerable_functions": [
+
+        ]
+      }
+    ],
+    "cvss_severities": {
+      "cvss_v3": {
+        "vector_string": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:H/I:H/A:L",
+        "score": 8.9
+      },
+      "cvss_v4": {
+        "vector_string": null,
+        "score": null
+      }
+    },
+    "cwes": [
+      {
+        "cwe_id": "CWE-79",
+        "name": "Improper Neutralization of Input During Web Page Generation"
+      }
+    ],
+    "cwe_ids": [
+      "CWE-79"
+    ],
+    "credits": [
+      {
+        "login": "AmjadAlii",
+        "type": "reporter"
+      }
+    ],
+    "credits_detailed": [
+      {
+        "user": {
+          "login": "AmjadAlii",
+          "id": 99361402,
+          "node_id": "U_kgDOBewieg",
+          "avatar_url": "https://avatars.githubusercontent.com/u/99361402?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/AmjadAlii",
+          "html_url": "https://github.com/AmjadAlii",
+          "followers_url": "https://api.github.com/users/AmjadAlii/followers",
+          "following_url": "https://api.github.com/users/AmjadAlii/following{/other_user}",
+          "gists_url": "https://api.github.com/users/AmjadAlii/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/AmjadAlii/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/AmjadAlii/subscriptions",
+          "organizations_url": "https://api.github.com/users/AmjadAlii/orgs",
+          "repos_url": "https://api.github.com/users/AmjadAlii/repos",
+          "events_url": "https://api.github.com/users/AmjadAlii/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/AmjadAlii/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "type": "reporter",
+        "state": "accepted"
+      }
+    ],
+    "collaborating_users": null,
+    "collaborating_teams": null,
+    "private_fork": null,
+    "comments": 0,
+    "cvss": {
+      "vector_string": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:H/I:H/A:L",
+      "score": 8.9
+    }
+  }
+]

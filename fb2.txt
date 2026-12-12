@@ -1,0 +1,14 @@
+{
+  "error": {
+    "code": 400,
+    "message": "Invalid JSON payload received. Unexpected token.\n{email:test@example.com,pas\n       ^",
+    "errors": [
+      {
+        "message": "Invalid JSON payload received. Unexpected token.\n{email:test@example.com,pas\n       ^",
+        "domain": "global",
+        "reason": "parseError"
+      }
+    ],
+    "status": "INVALID_ARGUMENT"
+  }
+}

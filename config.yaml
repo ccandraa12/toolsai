@@ -1,0 +1,24 @@
+llm:
+  provider: "openai"
+  base_url: "https://api.tokenrouter.com/v1"
+  api_key: "sk-MK0UfQofUgEsthC4B1TYlGh38OmaVF5d1h5qzF7MFXwfk6mk"
+  model: "deepseek/deepseek-v4.1-flash-1017-free"
+  temperature: 0.1
+  max_tokens: 2048
+
+execution:
+  timeout: 240
+  max_steps: 20
+
+scope:
+  allowed_domains:
+    - "starperkasa.id"
+    - "pkp.co.id"
+    - "botika.online"
+    - "kodegiri.com"
+    - "sevima.com"
+    - "dnetprovider.id"
+    - "sirclo.com"
+    - "tsd.co.id"
+    - "biznetgio.com"
+    - "scalev.id"

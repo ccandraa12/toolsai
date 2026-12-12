@@ -1,0 +1,1629 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AMI Dashboard | Agentic Management Intelligence</title>
+  <meta name="description"
+    content="Business Intelligence Dashboard real-time untuk platform AMI NEO terintegrasi dengan AMI Chatbot">
+  <base href="/dashboard/">
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon.png">
+  <link rel="apple-touch-icon" href="images/favicon.png">
+  <link rel="stylesheet" href="css/style.css?v=2.0.4">
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+</head>
+
+<body class="light-theme">
+
+  <!-- Unauthenticated Auth Guard Overlay (Jika Token Kosong / Kedaluwarsa) -->
+  <div id="authGuardOverlay" class="auth-overlay hidden">
+    <div class="auth-card">
+      <div class="auth-icon">
+        <i class="fa-solid fa-lock"></i>
+      </div>
+      <h2>Autentikasi Diperlukan</h2>
+      <p>Sesi Anda tidak ditemukan atau telah kedaluwarsa. Silakan masuk terlebih dahulu melalui platform <strong>AMI
+          Chatbot</strong>.</p>
+      <div class="auth-actions">
+        <a href="/" id="loginRedirectBtn" class="btn btn-primary">
+          <i class="fa-solid fa-right-to-bracket"></i> Buka AMI Chatbot
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- App Wrapper (Identik dengan Header Topbar AMI Chatbot) -->
+  <div class="chatbot-app-wrapper">
+
+    <!-- Top Header Bar (Persis seperti AMI Chatbot Header) -->
+    <header class="chatbot-header">
+      <div class="header-left">
+        <button class="menu-toggle-btn" title="Toggle Navigation" style="display: none;">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+          <a href="/dashboard" class="brand-logo" title="AMI">
+            <img src="images/logo.png" alt="AMI" class="brand-logo-full">
+          </a>
+      </div>
+
+      <div class="header-right">
+        <!-- User Role Pill Badge -->
+        <span id="userRoleBadge" class="pill-badge pill-role" style="display: none;">SuperAdmin</span>
+
+        <!-- Nav Toggle Button back to Chatbot -->
+        <a href="/" class="back-to-chatbot-link pill-btn" id="navChatbotBtn"
+          title="Buka AMI Chatbot">
+          <i class="fa-solid fa-comments"></i> Chatbot
+        </a>
+
+        <!-- Telegram Connection Status -->
+        <span class="pill-badge pill-status" style="display: none;">
+          <span class="dot-online"></span> Hubungkan Telegram
+        </span>
+
+        <!-- Refresh Button -->
+        <button id="refreshBtn" class="pill-btn btn-icon-only" title="Perbarui Data BI">
+          <i class="fa-solid fa-rotate-right"></i>
+        </button>
+
+        <!-- Status Environment Indicator -->
+        <div id="mockBadge" class="badge badge-warning hidden" title="Menggunakan data simulasi fallback">
+          <i class="fa-solid fa-database"></i> Demo Mode
+        </div>
+
+        <!-- User Profile Avatar Pill -->
+        <div class="user-avatar-pill">
+          <div id="userAvatar" class="avatar-circle">SA</div>
+          <span id="userNameText" class="user-fullname">Super Admin</span>
+        </div>
+
+        <!-- Logout / Return to Chatbot Button -->
+        <a href="/" class="back-to-chatbot-link btn-logout" id="logoutBtn"
+          title="Kembali ke Chatbot">
+          Keluar
+        </a>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs Bar (Identik dengan AMI Chatbot Tabs) -->
+    <nav class="chatbot-tabs-bar">
+      <a href="/" class="tab-item back-to-chatbot-link">
+        <i class="fa-solid fa-comments"></i> Chatbot
+      </a>
+      <a href="#dashboard" class="tab-item active" id="tabDashboard">
+        <i class="fa-solid fa-chart-pie"></i> Business Intelligence Dashboard
+      </a>
+      <a href="#sales" class="tab-item" id="tabSales">
+        <i class="fa-solid fa-chart-line"></i> Sales
+      </a>
+      <a href="#finance" class="tab-item" id="tabFinance">
+        <i class="fa-solid fa-wallet"></i> Finance
+      </a>
+      <a href="#production" class="tab-item" id="tabProduction">
+        <i class="fa-solid fa-industry"></i> Produksi & Defect
+      </a>
+      <a href="#employees" class="tab-item" id="tabEmployees">
+        <i class="fa-solid fa-users"></i> SDM & Karyawan
+      </a>
+      <a href="#market-intel" class="tab-item" id="tabMarketIntel">
+        <i class="fa-solid fa-brain"></i> Intelijen Pasar & AI
+      </a>
+      <a href="#forecasting" class="tab-item" id="tabForecasting">
+        <i class="fa-solid fa-chart-line"></i> Forecasting & Proyeksi
+      </a>
+    </nav>
+
+    <!-- Main Content Body -->
+    <main class="dashboard-container">
+
+      <!-- Content Subheader -->
+      <div class="content-subheader">
+        <div>
+          <h2 class="section-title" id="sectionTitleHeader">Ikhtisar Performa Perusahaan</h2>
+        </div>
+        <div class="tenant-badge-box">
+          <i class="fa-solid fa-building"></i>
+          <span id="companyName">Company Tenant</span>
+        </div>
+      </div>
+
+      <!-- TAB SECTION 1: OVERVIEW (BUSINESS INTELLIGENCE DASHBOARD) -->
+      <section id="overviewSection" class="tab-section-content active">
+        <!-- KPI Cards Grid (Light Corporate Theme) -->
+        <div class="kpi-grid">
+          <!-- Card 1: Income -->
+          <div class="kpi-card light-card">
+            <div class="kpi-header">
+              <span class="kpi-title">Pendapatan Bulanan</span>
+              <div class="kpi-icon income">
+                <i class="fa-solid fa-arrow-trend-up"></i>
+              </div>
+            </div>
+            <div class="kpi-value" id="kpiIncome">Rp 0</div>
+            <div class="kpi-footer">
+              <span class="kpi-badge positive"><i class="fa-solid fa-caret-up"></i> 12.4%</span>
+              <span class="kpi-caption">vs bulan sebelumnya</span>
+            </div>
+          </div>
+
+          <!-- Card 2: Expense -->
+          <div class="kpi-card light-card">
+            <div class="kpi-header">
+              <span class="kpi-title">Pengeluaran Bulanan</span>
+              <div class="kpi-icon expense">
+                <i class="fa-solid fa-arrow-trend-down"></i>
+              </div>
+            </div>
+            <div class="kpi-value" id="kpiExpense">Rp 0</div>
+            <div class="kpi-footer">
+              <span class="kpi-badge neutral"><i class="fa-solid fa-minus"></i> 3.1%</span>
+              <span class="kpi-caption">efisiensi anggaran</span>
+            </div>
+          </div>
+
+          <!-- Card 3: Production Target -->
+          <div class="kpi-card light-card">
+            <div class="kpi-header">
+              <span class="kpi-title">Target Produksi</span>
+              <div class="kpi-icon production">
+                <i class="fa-solid fa-boxes-stacked"></i>
+              </div>
+            </div>
+            <div class="kpi-value" id="kpiProduction">0 Units</div>
+            <div class="kpi-footer">
+              <div class="progress-bar-container">
+                <div id="kpiProdProgress" class="progress-bar-fill" style="width: 0%;"></div>
+              </div>
+              <span id="kpiProdPct" class="kpi-caption">0% Tercapai</span>
+            </div>
+          </div>
+
+          <!-- Card 4: Total Employees -->
+          <div class="kpi-card light-card">
+            <div class="kpi-header">
+              <span class="kpi-title">Total Karyawan</span>
+              <div class="kpi-icon hr">
+                <i class="fa-solid fa-users-gear"></i>
+              </div>
+            </div>
+            <div class="kpi-value" id="kpiEmployees">0</div>
+            <div class="kpi-footer">
+              <span class="kpi-badge positive"><i class="fa-solid fa-check"></i> Active</span>
+              <span class="kpi-caption">Status Operasional OK</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Charts Grid -->
+        <div class="charts-grid mt-4">
+          <!-- Chart 1: Financial Performance -->
+          <div class="chart-card light-card span-2">
+            <div class="chart-header">
+              <div class="chart-title-group">
+                <h3><i class="fa-solid fa-chart-column"></i> Tren Performa Keuangan</h3>
+                <p>Perbandingan Pendapatan vs Pengeluaran 6 Bulan Terakhir</p>
+              </div>
+              <div class="chart-actions">
+                <span class="pill-legend income-legend">● Pendapatan</span>
+                <span class="pill-legend expense-legend">● Pengeluaran</span>
+              </div>
+            </div>
+            <div class="chart-container">
+              <canvas id="financialChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Chart 2: Production vs Target -->
+          <div class="chart-card light-card">
+            <div class="chart-header">
+              <div class="chart-title-group">
+                <h3><i class="fa-solid fa-industry"></i> Realisasi Produksi vs Target</h3>
+                <p>Breakdown per lini produk utama</p>
+              </div>
+            </div>
+            <div class="chart-container">
+              <canvas id="productionChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Chart 3: Employee Distribution -->
+          <div class="chart-card light-card">
+            <div class="chart-header">
+              <div class="chart-title-group">
+                <h3><i class="fa-solid fa-chart-pie"></i> Komposisi SDM per Departemen</h3>
+                <p>Proporsi jumlah tenaga kerja aktif</p>
+              </div>
+            </div>
+            <div class="chart-container doughnut-container">
+              <canvas id="employeeChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB SECTION 2: SALES (CRM MODULE) -->
+      <section id="salesSection" class="tab-section-content hidden">
+        <!-- Sales KPI Cards -->
+        <div class="kpi-grid">
+          <div class="kpi-card light-card">
+            <div class="kpi-header">
+              <span class="kpi-title">Total Deals</span>
+              <div class="kpi-icon income"><i class="fa-solid fa-handshake"></i></div>
+            </div>
+            <div class="kpi-value" id="kpiSalesTotalDeals">0</div>
+            <div class="kpi-footer">
+              <span class="kpi-badge positive"><i class="fa-solid fa-plus"></i> Active</span>
+              <span class="kpi-caption">crm_opportunities</span>
+            </div>
+          </div>
+
+          <div class="kpi-card light-card">
+            <div class="kpi-header">
+              <span class="kpi-title">Nilai Pipeline</span>
+              <div class="kpi-icon income"><i class="fa-solid fa-rupiah-sign"></i></div>
+            </div>
+            <div class="kpi-value" id="kpiSalesPipelineValue">Rp 0</div>
+            <div class="kpi-footer">
+              <span class="kpi-badge positive"><i class="fa-solid fa-arrow-up"></i> Potensi Omset</span>
+              <span class="kpi-caption">Estimasi Deals</span>
+            </div>
+          </div>
+
+          <div class="kpi-card light-card">
+            <div class="kpi-header">
+              <span class="kpi-title">Win Rate %</span>
+              <div class="kpi-icon production"><i class="fa-solid fa-trophy"></i></div>
+            </div>
+            <div class="kpi-value" id="kpiSalesWinRate">0%</div>
+            <div class="kpi-footer">
+              <span class="kpi-badge positive" id="kpiSalesWonCount">0 Won</span>
+              <span class="kpi-caption">Closing Ratio</span>
+            </div>
+          </div>
+
+          <div class="kpi-card light-card">
+            <div class="kpi-header">
+              <span class="kpi-title">Active Leads</span>
+              <div class="kpi-icon hr"><i class="fa-solid fa-building-user"></i></div>
+            </div>
+            <div class="kpi-value" id="kpiSalesActiveLeads">0</div>
+            <div class="kpi-footer">
+              <span class="kpi-badge neutral"><i class="fa-solid fa-building"></i> Lead Companies</span>
+              <span class="kpi-caption">Perusahaan Prospek</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sales Charts Grid -->
+        <div class="charts-grid mt-4">
+          <div class="chart-card light-card">
+            <div class="chart-header">
+              <div class="chart-title-group">
+                <h3><i class="fa-solid fa-filter"></i> Sales Funnel Stage</h3>
+                <p>Distribusi Opportunities per Tahap Pipeline</p>
+              </div>
+            </div>
+            <div class="chart-container">
+              <canvas id="salesFunnelChart"></canvas>
+            </div>
+          </div>
+
+          <div class="chart-card light-card">
+            <div class="chart-header">
+              <div class="chart-title-group">
+                <h3><i class="fa-solid fa-ranking-star"></i> Top Lead Companies</h3>
+                <p>5 Perusahaan Prospek dengan Revenue Terbesar</p>
+              </div>
+            </div>
+            <div class="chart-container">
+              <canvas id="salesTopLeadsChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Sales Table Card -->
+          <div class="chart-card light-card span-2">
+            <div class="chart-header">
+              <div class="chart-title-group">
+                <h3><i class="fa-solid fa-list-check"></i> Daftar Rincian Opportunities & Sales Leads</h3>
+              </div>
+              <span class="pill-badge pill-role" id="salesTableCount">0 Deals</span>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>No / ID</th>
+                    <th>Judul Opportunity</th>
+                    <th>Perusahaan Client</th>
+                    <th>Kontak Person</th>
+                    <th>Stage / Status</th>
+                    <th>Estimasi Nilai</th>
+                    <th>Target Closing</th>
+                  </tr>
+                </thead>
+                <tbody id="salesTableBody">
+                  <tr>
+                    <td colspan="7" style="text-align: center; color: #64748b; padding: 1.5rem;">Memuat data Sales...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="table-pagination-footer">
+              <span class="pagination-info" id="salesTablePaginationInfo">Menampilkan 0-0 dari 0 Deals</span>
+              <div class="pagination-controls" id="salesTablePaginationControls"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB SECTION 3: FINANCE (ACCURATE MODULE) -->
+      <section id="financeSection" class="tab-section-content hidden">
+        <!-- Finance KPI Cards -->
+        <div class="kpi-grid">
+          <div class="kpi-card light-card">
+            <div class="kpi-header">
+              <span class="kpi-title">Total Omset / Sales</span>
+              <div class="kpi-icon income"><i class="fa-solid fa-vault"></i></div>
+            </div>
+            <div class="kpi-value" id="kpiFinRevenue">Rp 0</div>
+            <div class="kpi-footer">
+              <span class="kpi-badge positive"><i class="fa-solid fa-arrow-trend-up"></i> Total Income</span>
+              <span class="kpi-caption">fin_transactions</span>
+            </div>
+          </div>
+
+          <div class="kpi-card light-card">
+            <div class="kpi-header">
+              <span class="kpi-title">Total Pengeluaran</span>
+              <div class="kpi-icon expense"><i class="fa-solid fa-arrow-trend-down"></i></div>
+            </div>
+            <div class="kpi-value" id="kpiFinExpense">Rp 0</div>
+            <div class="kpi-footer">
+              <span class="kpi-badge neutral"><i class="fa-solid fa-minus"></i> Expenses & Bills</span>
+              <span class="kpi-caption">Operasional & Pembelian</span>
+            </div>
+          </div>
+
+          <div class="kpi-card light-card">
+            <div class="kpi-header">
+              <span class="kpi-title">Net Arus Kas (Profit)</span>
+              <div class="kpi-icon income"><i class="fa-solid fa-scale-balanced"></i></div>
+            </div>
+            <div class="kpi-value" id="kpiFinNetCashflow">Rp 0</div>
+            <div class="kpi-footer">
+              <span class="kpi-badge positive"><i class="fa-solid fa-check"></i> Cash Net</span>
+              <span class="kpi-caption">Surplus Kas</span>
+            </div>
+          </div>
+
+          <div class="kpi-card light-card">
+            <div class="kpi-header">
+              <span class="kpi-title">Kontak & Pelanggan</span>
+              <div class="kpi-icon hr"><i class="fa-solid fa-address-book"></i></div>
+            </div>
+            <div class="kpi-value" id="kpiFinContacts">0</div>
+            <div class="kpi-footer">
+              <span class="kpi-badge neutral"><i class="fa-solid fa-users"></i> Contacts Active</span>
+              <span class="kpi-caption">fin_contacts</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Finance Charts Grid -->
+        <div class="charts-grid mt-4">
+          <div class="chart-card light-card">
+            <div class="chart-header">
+              <div class="chart-title-group">
+                <h3><i class="fa-solid fa-chart-area"></i> Arus Kas (In vs Out)</h3>
+                <p>Komposisi Total Penerimaan vs Pengeluaran Kas</p>
+              </div>
+            </div>
+            <div class="chart-container">
+              <canvas id="financeCashflowChart"></canvas>
+            </div>
+          </div>
+
+          <div class="chart-card light-card">
+            <div class="chart-header">
+              <div class="chart-title-group">
+                <h3><i class="fa-solid fa-boxes-stacked"></i> Komposisi Stok Inventory</h3>
+                <p>Proporsi Nilai Balance per Kategori Barang</p>
+              </div>
+            </div>
+            <div class="chart-container doughnut-container">
+              <canvas id="financeInventoryChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Finance Table Card -->
+          <div class="chart-card light-card span-2">
+            <div class="chart-header">
+              <div class="chart-title-group">
+                <h3><i class="fa-solid fa-file-invoice-dollar"></i> Daftar Rincian Transaksi Keuangan</h3>
+              </div>
+              <span class="pill-badge pill-role" id="financeTableCount">0 Transaksi</span>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>No / Ref ID</th>
+                    <th>Tipe Transaksi</th>
+                    <th>Tanggal</th>
+                    <th>Jatuh Tempo</th>
+                    <th>Keterangan / Deskripsi</th>
+                    <th>Metode / Metode Bayar</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="financeTableBody">
+                  <tr>
+                    <td colspan="7" style="text-align: center; color: #64748b; padding: 1.5rem;">Memuat data Finance...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="table-pagination-footer">
+              <span class="pagination-info" id="financeTablePaginationInfo">Menampilkan 0-0 dari 0 Transaksi</span>
+              <div class="pagination-controls" id="financeTablePaginationControls"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB SECTION 4: PRODUKSI & DEFECT -->
+      <section id="productionSection" class="tab-section-content hidden">
+        <div class="charts-grid">
+          <div class="chart-card light-card span-2">
+            <div class="chart-header">
+              <div class="chart-title-group">
+                <h3><i class="fa-solid fa-industry"></i> Realisasi Produksi vs Target</h3>
+                <p>Breakdown per lini produk utama</p>
+              </div>
+            </div>
+            <div class="chart-container" style="height: 380px;">
+              <canvas id="productionTabChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB SECTION 5: SDM & KARYAWAN -->
+      <section id="employeesSection" class="tab-section-content hidden">
+        <!-- HRIS KPI Cards -->
+        <div class="kpi-grid">
+          <div class="kpi-card light-card">
+            <div class="kpi-header">
+              <span class="kpi-title">Total Karyawan</span>
+              <div class="kpi-icon employees"><i class="fa-solid fa-users"></i></div>
+            </div>
+            <div class="kpi-value" id="kpiHrisTotalEmp">35</div>
+            <div class="kpi-footer">
+              <span class="kpi-badge positive"><i class="fa-solid fa-check"></i> Active</span>
+              <span class="kpi-caption">hris_employees</span>
+            </div>
+          </div>
+
+          <div class="kpi-card light-card">
+            <div class="kpi-header">
+              <span class="kpi-title">Departemen Aktif</span>
+              <div class="kpi-icon income"><i class="fa-solid fa-sitemap"></i></div>
+            </div>
+            <div class="kpi-value" id="kpiHrisDepts">5</div>
+            <div class="kpi-footer">
+              <span class="kpi-badge positive"><i class="fa-solid fa-layer-group"></i> Divisi</span>
+              <span class="kpi-caption">Struktur Organisasi</span>
+            </div>
+          </div>
+
+          <div class="kpi-card light-card">
+            <div class="kpi-header">
+              <span class="kpi-title">Tipe Kontrak</span>
+              <div class="kpi-icon production"><i class="fa-solid fa-user-check"></i></div>
+            </div>
+            <div class="kpi-value" id="kpiHrisFulltime">Fulltime</div>
+            <div class="kpi-footer">
+              <span class="kpi-badge positive"><i class="fa-solid fa-shield"></i> Permanen</span>
+              <span class="kpi-caption">Mayoritas Karyawan</span>
+            </div>
+          </div>
+
+          <div class="kpi-card light-card">
+            <div class="kpi-header">
+              <span class="kpi-title">Status HRIS</span>
+              <div class="kpi-icon expense"><i class="fa-solid fa-circle-check"></i></div>
+            </div>
+            <div class="kpi-value">100% OK</div>
+            <div class="kpi-footer">
+              <span class="kpi-badge positive"><i class="fa-solid fa-circle-dot"></i> Synced</span>
+              <span class="kpi-caption">Data Terverifikasi</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- HRIS Charts & Table Grid -->
+        <div class="charts-grid mt-4">
+          <!-- Chart Komposisi SDM per Departemen -->
+          <div class="chart-card light-card">
+            <div class="chart-header">
+              <div class="chart-title-group">
+                <h3><i class="fa-solid fa-chart-pie"></i> Komposisi SDM per Departemen</h3>
+                <span class="chart-subtitle">Proposi jumlah tenaga kerja aktif</span>
+              </div>
+            </div>
+            <div class="chart-body doughnut-container">
+              <canvas id="employeesTabChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Section Tabel Rincian Data Karyawan (HRIS Employees Table) -->
+          <div class="chart-card light-card" id="employeeTableCard">
+            <div class="chart-header">
+              <div class="chart-title-group">
+                <h3><i class="fa-solid fa-users"></i> Daftar Rincian Karyawan</h3>
+                <span class="chart-subtitle">Rincian data HRIS pegawai</span>
+              </div>
+              <span class="pill-badge pill-role" id="empTableCount">0 Karyawan</span>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>No / ID</th>
+                    <th>Nama Karyawan</th>
+                    <th>Departemen</th>
+                    <th>Jabatan</th>
+                    <th>Tipe</th>
+                    <th>Gaji Pokok</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="employeeTableBody">
+                  <tr>
+                    <td colspan="7" style="text-align: center; color: #64748b; padding: 1.5rem;">Memuat data karyawan...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="table-pagination-footer">
+              <span class="pagination-info" id="empTablePaginationInfo">Menampilkan 0-0 dari 0 Karyawan</span>
+              <div class="pagination-controls" id="empTablePaginationControls"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB SECTION 6: INTELIJEN PASAR EKSTERNAL & ANALISIS KOMPARATIF AI -->
+      <section class="tab-section-content hidden" id="marketIntelSection">
+        <!-- Sub-Header & On-Demand AI Controls -->
+        <div class="market-intel-header-box light-card mb-4">
+          <div class="market-intel-title-row">
+            <div>
+              <div class="badge-tag-row">
+                <span class="pill-badge pill-role"><i class="fa-solid fa-earth-asia"></i> External Benchmarking</span>
+                <span class="pill-badge pill-status"><span class="dot-online"></span> Live IDX Tech & Valas</span>
+                <span class="timestamp-label" id="marketIntelTimestamp"><i class="fa-regular fa-clock"></i>
+                  Sinkronisasi: Terkini</span>
+              </div>
+              <h3 class="market-section-heading">Intelijen Pasar Eksternal & Analisis Komparatif AI</h3>
+              <p class="market-section-desc">
+                Agregasi data multi-dimensi internal (keuangan, payroll, piutang) dibandingkan dengan median emiten IDX
+                Tech (MTDL, DCII, MCAS, WIFI), fluktuasi kurs USD, katalog kompetitor, serta lelang tender LPSE.
+              </p>
+            </div>
+          </div>
+
+          <!-- Interactive AI Prompt & Regenerate Box -->
+          <div class="ai-prompt-control-bar">
+            <div class="ai-input-wrapper">
+              <i class="fa-solid fa-sparkles ai-input-icon"></i>
+              <input type="text" id="marketAiPromptInput" class="ai-text-input"
+                placeholder="Tulis instruksi khusus AI (cth: fokuskan pada mitigasi risiko kurs USD & strategi pricing B2B)..." />
+            </div>
+            <button id="marketAiRegenerateBtn" class="pill-btn btn-ai-action">
+              <i class="fa-solid fa-wand-magic-sparkles"></i> Perbarui Analisis AI
+            </button>
+          </div>
+        </div>
+
+        <!-- Sub-Navigation Toolbar (Multi-View Market Intelligence) -->
+        <div class="market-subnav-bar mb-4">
+          <div class="market-subnav-pills">
+            <button class="market-subnav-btn active" id="btnSubnavComparative">
+              <i class="fa-solid fa-chart-pie"></i> Dashboard Komparatif & AI
+            </button>
+            <button class="market-subnav-btn" id="btnSubnavAlerts">
+              <i class="fa-solid fa-bell"></i> Status 9 Alert Proaktif
+              <span class="subnav-badge" id="subnavAlertsCount">3 Alert</span>
+            </button>
+            <button class="market-subnav-btn" id="btnSubnavSources">
+              <i class="fa-solid fa-database"></i> Data Mentah Sumber (LPSE, UMK & IDX)
+            </button>
+          </div>
+          <div class="market-subnav-actions">
+            <button class="btn-ai-context" id="btnOpenMarketAiContext">
+              <i class="fa-solid fa-robot"></i> Konteks Teks Chatbot AI
+            </button>
+          </div>
+        </div>
+
+        <!-- SUB-VIEW 1: DASHBOARD KOMPARATIF & AI -->
+        <div id="marketSubViewComparative" class="market-subview active">
+          <!-- AI Executive Callout Box -->
+          <div class="ai-executive-card light-card mb-4">
+            <div class="ai-executive-header">
+              <div class="ai-badge-title">
+                <div class="ai-sparkle-icon"><i class="fa-solid fa-brain"></i></div>
+                <div>
+                  <h4>Executive Summary & Sintesis AI</h4>
+                  <span class="ai-badge-subtitle">Analisis Strategis Dinamis Multi-Dimensi (IDX Tech & Makro)</span>
+                </div>
+              </div>
+              <span class="pill-badge pill-role"><i class="fa-solid fa-robot"></i> AMI Generative Intelligence</span>
+            </div>
+            <div class="ai-summary-body" id="marketAiExecutiveSummary">
+              Berdasarkan perbandingan multi-dimensi terhadap peer group IDX Tech dan pasar B2B SaaS, AMI unggul pada
+              Net Profit Margin (12.0% vs median 10.5%) dan daya saing harga penetrasi pasar (-18% lebih terjangkau).
+              Namun, perhatian strategis diperlukan pada siklus penagihan DSO (58 hari) dan risiko retensi insinyur
+              senior akibat gap kompensasi.
+            </div>
+          </div>
+
+          <!-- 4 KPI Snapshot Cards -->
+          <div class="kpi-grid mb-4">
+            <div class="kpi-card light-card">
+              <div class="kpi-header">
+                <span class="kpi-title">Net Profit Margin</span>
+                <div class="kpi-icon income"><i class="fa-solid fa-chart-line"></i></div>
+              </div>
+              <div class="kpi-value-group">
+                <div class="kpi-value" id="kpiMarketInternalMargin">12.0%</div>
+                <div class="divider-v"></div>
+                <div>
+                  <span class="sub-label">Peer Median</span>
+                  <span class="kpi-subvalue" id="kpiMarketPeerMargin">10.5%</span>
+                </div>
+              </div>
+              <div class="kpi-footer">
+                <span class="kpi-badge positive"><i class="fa-solid fa-arrow-trend-up"></i> +1.5%</span>
+                <span class="kpi-caption">Optimal vs IDX Tech</span>
+              </div>
+            </div>
+
+            <div class="kpi-card light-card">
+              <div class="kpi-header">
+                <span class="kpi-title">Siklus DSO Piutang</span>
+                <div class="kpi-icon expense"><i class="fa-solid fa-hourglass-half"></i></div>
+              </div>
+              <div class="kpi-value-group">
+                <div class="kpi-value" id="kpiMarketInternalDso">58 Hari</div>
+                <div class="divider-v"></div>
+                <div>
+                  <span class="sub-label">Peer Median</span>
+                  <span class="kpi-subvalue" id="kpiMarketPeerDso">42 Hari</span>
+                </div>
+              </div>
+              <div class="kpi-footer">
+                <span class="kpi-badge warning"><i class="fa-solid fa-triangle-exclamation"></i> +16 Hari</span>
+                <span class="kpi-caption">Perlu Percepatan Tagihan</span>
+              </div>
+            </div>
+
+            <div class="kpi-card light-card">
+              <div class="kpi-header">
+                <span class="kpi-title">Harga Paket Entry</span>
+                <div class="kpi-icon hr"><i class="fa-solid fa-tags"></i></div>
+              </div>
+              <div class="kpi-value-group">
+                <div class="kpi-value" id="kpiMarketInternalPrice">Rp 4.5 Jt</div>
+                <div class="divider-v"></div>
+                <div>
+                  <span class="sub-label">Peer Median</span>
+                  <span class="kpi-subvalue" id="kpiMarketPeerPrice">Rp 5.5 Jt</span>
+                </div>
+              </div>
+              <div class="kpi-footer">
+                <span class="kpi-badge positive"><i class="fa-solid fa-check"></i> -18.2%</span>
+                <span class="kpi-caption">Harga Sangat Kompetitif</span>
+              </div>
+            </div>
+
+            <div class="kpi-card light-card">
+              <div class="kpi-header">
+                <span class="kpi-title">Sensitivitas Kurs USD</span>
+                <div class="kpi-icon production"><i class="fa-solid fa-dollar-sign"></i></div>
+              </div>
+              <div class="kpi-value-group">
+                <div class="kpi-value" id="kpiMarketUsdRate">Rp 15.850</div>
+                <div class="divider-v"></div>
+                <div>
+                  <span class="sub-label">Benchmark</span>
+                  <span class="kpi-subvalue">Rp 15.600</span>
+                </div>
+              </div>
+              <div class="kpi-footer">
+                <span class="kpi-badge neutral"><i class="fa-solid fa-shield"></i> Hedging OPEX</span>
+                <span class="kpi-caption">Volatilitas Beban Cloud</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 1: Charts Grid (Radar & Scatter Plot 50% - 50%) -->
+          <div class="charts-grid mb-4">
+            <!-- Radar Chart 6-Dimensi -->
+            <div class="chart-card light-card">
+              <div class="chart-header">
+                <div class="chart-title-group">
+                  <h3><i class="fa-solid fa-compass-drafting"></i> Radar Positioning 6-Dimensi</h3>
+                  <span class="chart-subtitle">Komparasi kapabilitas internal vs median industri IDX Tech (skala 0 -
+                    100)</span>
+                </div>
+              </div>
+              <div class="chart-container tall">
+                <canvas id="marketRadarChart"></canvas>
+              </div>
+            </div>
+
+            <!-- Scatter Plot Harga vs Kualitas -->
+            <div class="chart-card light-card">
+              <div class="chart-header">
+                <div class="chart-title-group">
+                  <h3><i class="fa-solid fa-braille"></i> Scatter Plot: Harga vs Kualitas Produk</h3>
+                  <span class="chart-subtitle">Posisi harga paket bulanan vs skor kapabilitas fitur B2B SaaS</span>
+                </div>
+              </div>
+              <div class="chart-container tall">
+                <canvas id="marketScatterChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 2: Perbandingan Net Profit Margin Emiten IDX Tech - FULL WIDTH (100%) -->
+          <div class="chart-card light-card mb-4" style="width: 100%;">
+            <div class="chart-header">
+              <div class="chart-title-group">
+                <h3><i class="fa-solid fa-chart-column"></i> Perbandingan Net Profit Margin Emiten IDX Tech</h3>
+                <span class="chart-subtitle">Benchmark marjin laba bersih internal AMI terhadap emiten publik & median
+                  industri</span>
+              </div>
+            </div>
+            <div class="chart-container" style="height: 310px;">
+              <canvas id="marketMarginChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Row 3: Matriks Analisis SWOT Berbasis Data Komparatif - FULL WIDTH (100%) -->
+          <div class="chart-card light-card mb-4" style="width: 100%;">
+            <div class="chart-header">
+              <div class="chart-title-group">
+                <h3><i class="fa-solid fa-shield-halved"></i> Matriks Analisis SWOT Berbasis Data Komparatif</h3>
+                <span class="chart-subtitle">Sintesis kekuatan, kelemahan, peluang, dan ancaman dari AI Comparative
+                  Engine</span>
+              </div>
+            </div>
+            <div class="swot-grid" id="marketSwotGrid">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+
+          <!-- Row 4: Perbandingan Head-to-Head 8 Parameter Strategis - FULL WIDTH (100%) -->
+          <div class="chart-card light-card mb-4" style="width: 100%;">
+            <div class="chart-header">
+              <div class="chart-title-group">
+                <h3><i class="fa-solid fa-table-columns"></i> Matriks Komparasi Head-to-Head 8 Parameter Kunci</h3>
+                <span class="chart-subtitle">Data internal tersinkronisasi vs riset emiten pasar modal IDX, valas &
+                  pasar kerja</span>
+              </div>
+              <span class="pill-badge pill-role" id="marketTableBadgeCount">8 Parameter Terverifikasi</span>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table" id="marketHeadToHeadTable">
+                <thead>
+                  <tr>
+                    <th>Parameter / Metrik</th>
+                    <th>Nilai AMI</th>
+                    <th>Median Peer</th>
+                    <th>Selisih (Delta)</th>
+                    <th>Status</th>
+                    <th>Keterangan Analisis</th>
+                  </tr>
+                </thead>
+                <tbody id="marketHeadToHeadBody">
+                  <tr>
+                    <td colspan="6" style="text-align: center; color: #64748b; padding: 1.5rem;">Memuat data matriks
+                      komparasi...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Row 5: Rekomendasi Aksi Strategis AI - FULL WIDTH (100%) -->
+          <div class="recommendations-card light-card mb-4" style="width: 100%;">
+            <div class="rec-header">
+              <h4><i class="fa-solid fa-compass"></i> Rekomendasi Aksi Strategis AI (Strategic Action Items)</h4>
+              <span class="chart-subtitle">Langkah mitigasi dan akselerasi pertumbuhan berprioritas tinggi dari AI
+                Engine</span>
+            </div>
+            <div class="rec-list-container" id="marketAiRecommendations">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-VIEW 2: EVALUASI 9 ALERT PROAKTIF -->
+        <div id="marketSubViewAlerts" class="market-subview hidden">
+          <div class="alerts-overview-bar">
+            <div>
+              <h4 style="margin: 0 0 0.25rem 0; font-size: 0.95rem; font-weight: 700; color: var(--text-dark);">
+                <i class="fa-solid fa-triangle-exclamation" style="color: #f59e0b;"></i> Evaluasi 9 Alert Proaktif
+                Market Intelligence
+              </h4>
+              <span style="font-size: 0.8rem; color: #64748b;">
+                Pendeteksian anomali multi-dimensi secara otomatis terhadap disparitas profit margin, DSO, kurs valas,
+                inflasi, tender LPSE, & standar UMK.
+              </span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.65rem;">
+              <div class="alerts-filter-pills">
+                <button class="alert-filter-btn active" data-filter="all">Semua (9)</button>
+                <button class="alert-filter-btn" data-filter="Finansial">Finansial</button>
+                <button class="alert-filter-btn" data-filter="Makroekonomi">Makro</button>
+                <button class="alert-filter-btn" data-filter="Komersial">Komersial</button>
+                <button class="alert-filter-btn" data-filter="Human Resources">HR</button>
+              </div>
+              <button class="pill-btn btn-primary" id="btnRefreshMarketAlerts"
+                style="padding: 0.45rem 0.85rem; font-size: 0.78rem;">
+                <i class="fa-solid fa-arrows-rotate"></i> Evaluasi Ulang
+              </button>
+            </div>
+          </div>
+
+          <!-- 9 Alerts Grid -->
+          <div class="alerts-grid" id="marketAlertsGrid">
+            <!-- Rendered via JS -->
+          </div>
+        </div>
+
+        <!-- SUB-VIEW 3: DETAIL DATA MENTAH SELURUH SUMBER -->
+        <div id="marketSubViewSources" class="market-subview hidden">
+          <!-- Source Switcher Navigation -->
+          <div class="source-nav-pills">
+            <button class="source-tab-btn active" data-source="lpse">
+              <i class="fa-solid fa-briefcase"></i> Tender Lelang LPSE / SPSE (4)
+            </button>
+            <button class="source-tab-btn" data-source="umk">
+              <i class="fa-solid fa-user-shield"></i> Audit Kepatuhan UMK 2026
+            </button>
+            <button class="source-tab-btn" data-source="macro">
+              <i class="fa-solid fa-arrow-trend-up"></i> Indikator Makro & Valas USD
+            </button>
+            <button class="source-tab-btn" data-source="idx">
+              <i class="fa-solid fa-building-columns"></i> Emiten Saham IDX Tech
+            </button>
+            <button class="source-tab-btn" data-source="competitor">
+              <i class="fa-solid fa-tag"></i> Katalog Kompetitor SaaS
+            </button>
+          </div>
+
+          <!-- Panel 1: Tender LPSE -->
+          <div class="source-panel active" id="sourcePanelLpse">
+            <div class="chart-card light-card mb-4" style="width: 100%;">
+              <div class="chart-header">
+                <div class="chart-title-group">
+                  <h3><i class="fa-solid fa-briefcase"></i> Daftar Tender Pengadaan LPSE / SPSE Aktif</h3>
+                  <span class="chart-subtitle">Peluang lelang tender sektor teknologi informasi, software ERP, dan
+                    aplikasi terdeteksi otomatis</span>
+                </div>
+                <span class="pill-badge pill-role" id="lpseTotalBadge">4 Tender Terbuka</span>
+              </div>
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Kode / ID</th>
+                      <th>Nama Paket Tender</th>
+                      <th>Instansi Pemerintah</th>
+                      <th>Pagu / HPS</th>
+                      <th>Kategori</th>
+                      <th>Batas Waktu</th>
+                      <th>Skor Kesesuaian</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="sourcesLpseTableBody">
+                    <!-- Rendered via JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 2: Audit Kepatuhan UMK -->
+          <div class="source-panel" id="sourcePanelUmk">
+            <div class="chart-card light-card mb-4" style="width: 100%;">
+              <div class="chart-header">
+                <div class="chart-title-group">
+                  <h3><i class="fa-solid fa-user-shield"></i> Audit Kepatuhan Upah Minimum Regional (UMK Resmi 2026)
+                  </h3>
+                  <span class="chart-subtitle">Pemeriksaan batas gaji terendah karyawan terhadap SK Gubernur di seluruh
+                    wilayah penempatan kantor</span>
+                </div>
+                <span class="pill-badge pill-status"><span class="dot-online"></span> 100% Sesuai Regulasi</span>
+              </div>
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Kota / Kabupaten</th>
+                      <th>Provinsi</th>
+                      <th>Standar UMK Resmi</th>
+                      <th>Gaji Terendah AMI</th>
+                      <th>Surplus / Gap</th>
+                      <th>Status Kepatuhan</th>
+                    </tr>
+                  </thead>
+                  <tbody id="sourcesUmkTableBody">
+                    <!-- Rendered via JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 3: Indikator Makro & Valas -->
+          <div class="source-panel" id="sourcePanelMacro">
+            <div class="macro-grid-cards">
+              <div class="macro-info-card">
+                <h4><i class="fa-solid fa-dollar-sign" style="color: #10b981;"></i> Kurs Spot JISDOR USD/IDR</h4>
+                <div class="macro-val-large" id="macroUsdVal">Rp 15.850</div>
+                <div class="macro-impact-note" id="macroUsdImpact">
+                  Anggaran: Rp 15.600 (+1.6% apresiasi). Beban sewa cloud bulanan AWS/GCP terdampak kenaikan ~Rp 3.5
+                  Jt/bln.
+                </div>
+              </div>
+
+              <div class="macro-info-card">
+                <h4><i class="fa-solid fa-building-columns" style="color: #3b82f6;"></i> Suku Bunga Acuan (BI-Rate)</h4>
+                <div class="macro-val-large" id="macroBiRateVal">6.00%</div>
+                <div class="macro-impact-note">
+                  Sikap kebijakan moneter netral-stabil, kondusif untuk rencana pendanaan modal kerja dan pinjaman bank.
+                </div>
+              </div>
+
+              <div class="macro-info-card">
+                <h4><i class="fa-solid fa-chart-line" style="color: #f59e0b;"></i> Laju Inflasi BPS (YoY)</h4>
+                <div class="macro-val-large" id="macroInflationVal">2.28%</div>
+                <div class="macro-impact-note">
+                  Inflasi nasional berada dalam target sasaran Bank Indonesia (2.5% ± 1%), risiko kenaikan biaya pokok
+                  pengadaan terkendali.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 4: Emiten Saham IDX Tech -->
+          <div class="source-panel" id="sourcePanelIdx">
+            <div class="chart-card light-card mb-4" style="width: 100%;">
+              <div class="chart-header">
+                <div class="chart-title-group">
+                  <h3><i class="fa-solid fa-building-columns"></i> Data Keuangan Emiten Terbuka IDX Sektor Teknologi
+                  </h3>
+                  <span class="chart-subtitle">Snapshot data fundamental emiten pembanding di Bursa Efek Indonesia
+                    (IDX)</span>
+                </div>
+              </div>
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Ticker</th>
+                      <th>Nama Perusahaan</th>
+                      <th>Sektor / Industri</th>
+                      <th>Market Cap</th>
+                      <th>Net Profit Margin</th>
+                      <th>Gross Margin</th>
+                      <th>P/E Ratio</th>
+                    </tr>
+                  </thead>
+                  <tbody id="sourcesIdxTableBody">
+                    <!-- Rendered via JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 5: Katalog Kompetitor SaaS -->
+          <div class="source-panel" id="sourcePanelCompetitor">
+            <div class="chart-card light-card mb-4" style="width: 100%;">
+              <div class="chart-header">
+                <div class="chart-title-group">
+                  <h3><i class="fa-solid fa-tag"></i> Benchmark Katalog Harga Kompetitor B2B SaaS</h3>
+                  <span class="chart-subtitle">Pemetaan penawaran harga paket langganan bulanan di pasar software
+                    manajemen</span>
+                </div>
+              </div>
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Nama Solusi / Perusahaan</th>
+                      <th>Tier Paket</th>
+                      <th>Harga Bulanan (IDR)</th>
+                      <th>Kapasitas Pengguna</th>
+                      <th>Layanan Pendukung (SLA)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="sourcesCompetitorTableBody">
+                    <!-- Rendered via JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB SECTION 7: FORECASTING & PROYEKSI PASAR -->
+      <section class="tab-section-content hidden" id="forecastingSection">
+        <!-- Sub-Navigation Toolbar (Multi-View Forecasting) -->
+        <div class="market-subnav-bar mb-4">
+          <div class="market-subnav-pills">
+            <button class="market-subnav-btn active" id="btnSubnavProjections">
+              <i class="fa-solid fa-chart-line"></i> Proyeksi Multi-Skenario Finansial
+            </button>
+            <button class="market-subnav-btn" id="btnSubnavSupplyDemand">
+              <i class="fa-solid fa-boxes-stacked"></i> Neraca Fisik Pasokan & Permintaan Komoditas
+            </button>
+          </div>
+          <div class="market-subnav-actions">
+            <span class="pill-badge pill-role" id="forecastingActiveModelBadge">
+              <i class="fa-solid fa-brain"></i> Model: Holt-Winters Multiplicative
+            </span>
+          </div>
+        </div>
+
+        <!-- SUB-VIEW 1: PROYEKSI MULTI-SKENARIO FINANSIAL -->
+        <div id="forecastingSubViewProjections" class="market-subview active">
+          <!-- Metric Filter Buttons -->
+          <div class="alerts-overview-bar mb-4">
+            <div class="alerts-filter-pills" id="forecastingMetricFilterPills">
+              <button class="alert-filter-btn active" data-metric="revenue">
+                <i class="fa-solid fa-coins"></i> Pendapatan (Revenue)
+              </button>
+              <button class="alert-filter-btn" data-metric="cogs">
+                <i class="fa-solid fa-receipt"></i> Beban Pokok (COGS)
+              </button>
+              <button class="alert-filter-btn" data-metric="cashflow">
+                <i class="fa-solid fa-money-bill-transfer"></i> Arus Kas (Cashflow)
+              </button>
+            </div>
+            <span class="timestamp-label" id="forecastingPeriodBadge">
+              <i class="fa-regular fa-calendar-check"></i> Horizon: 6 Bulan ke Depan
+            </span>
+          </div>
+
+          <!-- 4 KPI Snapshot Cards -->
+          <div class="kpi-grid mb-4">
+            <div class="kpi-card light-card">
+              <div class="kpi-header">
+                <span class="kpi-title">Base Case (Skenario Utama 50%)</span>
+                <div class="kpi-icon income"><i class="fa-solid fa-chart-simple"></i></div>
+              </div>
+              <div class="kpi-value" id="kpiForecastBaseCase">Rp 533 Jt</div>
+              <div class="kpi-footer">
+                <span class="kpi-badge positive"><i class="fa-solid fa-check"></i> Target Acuan</span>
+                <span class="kpi-caption" id="kpiForecastBasePeriod">Nov 2026</span>
+              </div>
+            </div>
+
+            <div class="kpi-card light-card">
+              <div class="kpi-header">
+                <span class="kpi-title">Bull Case (25% Optimis)</span>
+                <div class="kpi-icon income"><i class="fa-solid fa-arrow-trend-up"></i></div>
+              </div>
+              <div class="kpi-value" id="kpiForecastBullCase">Rp 581 Jt</div>
+              <div class="kpi-footer">
+                <span class="kpi-badge positive" id="kpiForecastBullDelta">+9.0% vs Base</span>
+                <span class="kpi-caption">Potensi Upside</span>
+              </div>
+            </div>
+
+            <div class="kpi-card light-card">
+              <div class="kpi-header">
+                <span class="kpi-title">Bear Case (25% Risiko/Mitigasi)</span>
+                <div class="kpi-icon expense"><i class="fa-solid fa-arrow-trend-down"></i></div>
+              </div>
+              <div class="kpi-value" id="kpiForecastBearCase">Rp 485 Jt</div>
+              <div class="kpi-footer">
+                <span class="kpi-badge" id="kpiForecastBearDelta" style="background: #fef3c7; color: #b45309;"><i
+                    class="fa-solid fa-shield-halved"></i> -9.0% vs Base</span>
+                <span class="kpi-caption">Batas Mitigasi</span>
+              </div>
+            </div>
+
+            <div class="kpi-card light-card">
+              <div class="kpi-header">
+                <span class="kpi-title">Optimal Quantile & Confidence</span>
+                <div class="kpi-icon hr"><i class="fa-solid fa-sliders"></i></div>
+              </div>
+              <div class="kpi-value" id="kpiForecastQuantile">Q = 0.850</div>
+              <div class="kpi-footer">
+                <span class="kpi-badge positive" id="kpiForecastConfidenceBadge">95% Conv: Rp 450 - 616 Jt</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Main Projection Line Chart -->
+          <div class="chart-card light-card mb-4" style="width: 100%;">
+            <div class="chart-header">
+              <div class="chart-title-group">
+                <h3 id="forecastingChartTitle"><i class="fa-solid fa-chart-line"></i> Kurva Proyeksi Multi-Skenario
+                  Finansial</h3>
+                <span class="chart-subtitle">Garis hijau (Bull Case 25% Optimis), garis biru solid (Base Case 50%), dan
+                  garis oranye (Bear Case 25% Mitigasi)</span>
+              </div>
+              <span class="pill-badge pill-role" id="forecastingChartBadge">Metrik: Revenue</span>
+            </div>
+            <div class="chart-container" style="position: relative; height: 340px; width: 100%;">
+              <canvas id="forecastingProjectionsChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Anchor di Bawah Chart (Banner Engine + Konsultan AI 6 Lapisan) -->
+          <div id="forecastingPostChartAnchorProjections">
+            <div id="forecastingBannerAndAdvisoryContainer">
+              <!-- Banner Engine & Kontrol Trigger (Diletakkan di Bawah Chart) -->
+              <div class="market-intel-header-box light-card mb-4" id="forecastingEngineBanner">
+                <div class="market-intel-title-row">
+                  <div>
+                    <div class="badge-tag-row">
+                      <span class="pill-badge pill-role"><i class="fa-solid fa-wand-magic-sparkles"></i> AI Forecasting
+                        Engine</span>
+                      <span class="pill-badge pill-status"><span class="dot-online"></span> Holt-Winters &
+                        Multi-Quantile</span>
+                      <span class="timestamp-label" id="forecastingTimestamp"><i class="fa-regular fa-clock"></i>
+                        Sinkronisasi: Terkini</span>
+                    </div>
+                    <h3 class="market-section-heading">Forecasting & Proyeksi Multi-Skenario Pasar</h3>
+                    <p class="market-section-desc">
+                      Proyeksi keuangan probabilistik (Revenue, COGS, Cashflow) berbasis model deret waktu Holt-Winters
+                      & ARIMA, dilengkapi sintesis konsultan bisnis AI 6-lapisan untuk menjaga performa operasional
+                      serta memitigasi risiko deviasi proyeksi.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Trigger Rekalkulasi & Trigger AI Business Consultant Bar -->
+                <div class="ai-prompt-control-bar forecasting-control-bar" style="margin-top: 1rem;">
+                  <div class="forecasting-pipeline-note">
+                    <i class="fa-solid fa-server" style="color: #2563eb;"></i>
+                    <span>Pipeline Asinkron: Batch re-kalkulasi via <strong>Redis Queue Worker</strong> &amp; <strong>AI
+                        Business Advisory (6-Layer Framework)</strong></span>
+                  </div>
+                  <div class="forecasting-action-btns">
+                    <button id="btnTriggerForecastingAiAdvisory" class="pill-btn btn-ai-consultant">
+                      <i class="fa-solid fa-user-tie"></i> Analisis &amp; Rekomendasi Bisnis AI (6 Lapisan)
+                    </button>
+                    <button id="btnTriggerForecastingRecompute" class="pill-btn btn-ai-action btn-recompute-secondary">
+                      <i class="fa-solid fa-arrows-rotate"></i> Trigger Rekalkulasi (Redis Queue)
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- PANEL KONSULTAN BISNIS AI & REKOMENDASI 6 LAPISAN -->
+              <div id="forecastingAiAdvisoryPanel" class="forecasting-advisory-panel light-card mb-4 hidden">
+                <div class="advisory-panel-header">
+                  <div class="ai-badge-title">
+                    <div class="ai-sparkle-icon"><i class="fa-solid fa-briefcase"></i></div>
+                    <div>
+                      <h4 id="advisoryPanelTitle">Ringkasan Konsultan Bisnis &amp; Strategi Operasional 6-Lapisan</h4>
+                      <span class="ai-badge-subtitle" id="advisoryPanelSubtitle">Diagnosis menyeluruh dari lapisan
+                        makroekonomi hingga sintesis probabilistik komite</span>
+                    </div>
+                  </div>
+                  <div class="advisory-header-badges">
+                    <span class="pill-badge" id="advisoryHealthBadge">Menganalisis...</span>
+                    <button id="btnCloseForecastingAdvisory" class="advisory-close-btn"
+                      title="Sembunyikan Panel Analisis">
+                      <i class="fa-solid fa-chevron-up"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Strip Ringkasan Angka Sintesis (House View) -->
+                <div class="advisory-kpi-strip" id="advisoryKpiStrip">
+                  <div class="advisory-kpi-item">
+                    <span class="advisory-kpi-label">Expected Value (50/25/25)</span>
+                    <strong class="advisory-kpi-val" id="advisoryExpectedVal">-</strong>
+                  </div>
+                  <div class="advisory-kpi-item">
+                    <span class="advisory-kpi-label">Akumulasi Base 6 Bulan</span>
+                    <strong class="advisory-kpi-val" id="advisoryCumulativeVal">-</strong>
+                  </div>
+                  <div class="advisory-kpi-item">
+                    <span class="advisory-kpi-label">Arah Kurva 6 Bulan</span>
+                    <strong class="advisory-kpi-val" id="advisorySlopeVal">-</strong>
+                  </div>
+                  <div class="advisory-kpi-item">
+                    <span class="advisory-kpi-label">Tingkat Keyakinan (Conviction)</span>
+                    <strong class="advisory-kpi-val" id="advisoryConvictionVal">-</strong>
+                  </div>
+                </div>
+
+                <!-- Executive Summary Narrative -->
+                <div class="ai-summary-body advisory-exec-summary" id="advisoryExecutiveSummary">
+                  Memuat analisis strategis bisnis...
+                </div>
+
+                <!-- 2 Kolom Playbook Eksekusi: Mempertahankan Operasional vs Memperbaiki/Mencegah Forecasting Buruk -->
+                <div class="advisory-playbook-grid">
+                  <div class="advisory-playbook-card sustain">
+                    <div class="playbook-card-title">
+                      <i class="fa-solid fa-shield-heart"></i>
+                      <span>Strategi Mempertahankan &amp; Mengoptimalkan Operasional</span>
+                    </div>
+                    <ul class="playbook-list" id="advisorySustainmentList"></ul>
+                  </div>
+
+                  <div class="advisory-playbook-card recovery">
+                    <div class="playbook-card-title">
+                      <i class="fa-solid fa-screwdriver-wrench"></i>
+                      <span>Langkah Memperbaiki &amp; Mencegah Forecasting Buruk</span>
+                    </div>
+                    <ul class="playbook-list" id="advisoryRecoveryList"></ul>
+                  </div>
+                </div>
+
+                <!-- Matriks 6 Lapisan Analisis Bisnis -->
+                <div class="advisory-layers-section-head">
+                  <h5><i class="fa-solid fa-layer-group"></i> Bedah Strategis &amp; Saran Taktis 6 Lapisan</h5>
+                  <span>Evaluasi menyeluruh dari faktor eksternal makro hingga keputusan skenario probabilistik
+                    internal</span>
+                </div>
+                <div class="advisory-layers-grid" id="advisoryLayersGrid">
+                  <!-- Rendered via JS -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Table: Detailed Projections -->
+          <div class="chart-card light-card mb-4" style="width: 100%;">
+            <div class="chart-header">
+              <div class="chart-title-group">
+                <h3><i class="fa-solid fa-table"></i> Rincian Proyeksi Probabilistik & Interval Kepercayaan</h3>
+                <span class="chart-subtitle">Tabel dataset nilai estimasi per periode bulanan beserta parameter selang
+                  kepercayaan statistik</span>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Bulan / Periode</th>
+                    <th>Base Case (50%)</th>
+                    <th>Bull Case (25%)</th>
+                    <th>Bear Case (25%)</th>
+                    <th>Selang Keyakinan 80%</th>
+                    <th>Selang Keyakinan 95%</th>
+                    <th>Optimal Quantile</th>
+                    <th>Model AI / Metoda</th>
+                  </tr>
+                </thead>
+                <tbody id="forecastingProjectionsTableBody">
+                  <!-- Rendered via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-VIEW 2: NERACA FISIK PASOKAN & PERMINTAAN KOMODITAS -->
+        <div id="forecastingSubViewSupplyDemand" class="market-subview hidden">
+          <!-- Commodity Tabs Navigation & Add Toolbar -->
+          <div class="forecasting-commodity-toolbar">
+            <div class="source-nav-pills" id="forecastingCommodityPills">
+              <!-- Dynamically populated pills via JS -->
+            </div>
+            <button id="btnOpenAddCommodityModal" class="commodity-add-btn"
+              title="Kelola, tambah, atau pantau komoditas">
+              <i class="fa-solid fa-layer-group"></i> Pantau Komoditas
+            </button>
+          </div>
+
+          <!-- Commodity KPI Snapshot Cards -->
+          <div class="kpi-grid mb-4">
+            <div class="kpi-card light-card">
+              <div class="kpi-header">
+                <span class="kpi-title">Total Pasokan (Supply)</span>
+                <div class="kpi-icon production"><i class="fa-solid fa-boxes-packing"></i></div>
+              </div>
+              <div class="kpi-value" id="kpiSdTotalSupply">-</div>
+              <div class="kpi-footer">
+                <span class="kpi-caption" id="kpiSdSupplyBreakdown">Produksi + Impor</span>
+              </div>
+            </div>
+
+            <div class="kpi-card light-card">
+              <div class="kpi-header">
+                <span class="kpi-title">Total Permintaan (Demand)</span>
+                <div class="kpi-icon income"><i class="fa-solid fa-dolly"></i></div>
+              </div>
+              <div class="kpi-value" id="kpiSdTotalDemand">-</div>
+              <div class="kpi-footer">
+                <span class="kpi-caption" id="kpiSdDemandBreakdown">Konsumsi + Ekspor</span>
+              </div>
+            </div>
+
+            <div class="kpi-card light-card">
+              <div class="kpi-header">
+                <span class="kpi-title">Kerapatan Pasar (Tightness)</span>
+                <div class="kpi-icon hr"><i class="fa-solid fa-gauge-high"></i></div>
+              </div>
+              <div class="kpi-value" id="kpiSdMarketTightness">-</div>
+              <div class="kpi-footer">
+                <span class="kpi-badge positive" id="kpiSdMarketTightnessBadge">Status Terpantau</span>
+              </div>
+            </div>
+
+            <div class="kpi-card light-card">
+              <div class="kpi-header">
+                <span class="kpi-title">Stock-to-Use & Days of Cover</span>
+                <div class="kpi-icon expense"><i class="fa-solid fa-warehouse"></i></div>
+              </div>
+              <div class="kpi-value" id="kpiSdStockRatio">-</div>
+              <div class="kpi-footer">
+                <span class="kpi-caption" id="kpiSdDaysCover">Hari Cadangan</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chart: Supply vs Demand Breakdown -->
+          <div class="chart-card light-card mb-4" style="width: 100%;">
+            <div class="chart-header">
+              <div class="chart-title-group">
+                <h3 id="forecastingSdChartTitle"><i class="fa-solid fa-chart-column"></i> Perbandingan Pasokan vs
+                  Permintaan Komoditas</h3>
+                <span class="chart-subtitle">Dinamika volume pasokan agregat dibandingkan serapan permintaan domestik &
+                  ekspor</span>
+              </div>
+              <span class="pill-badge pill-role" id="forecastingSdCommodityBadge">Komoditas: CPO</span>
+            </div>
+            <div class="chart-container" style="position: relative; height: 340px; width: 100%;">
+              <canvas id="forecastingSupplyDemandChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Anchor di Bawah Chart Supply-Demand -->
+          <div id="forecastingPostChartAnchorSupplyDemand"></div>
+
+          <!-- Table: Detailed Supply-Demand Balance -->
+          <div class="chart-card light-card mb-4" style="width: 100%;">
+            <div class="chart-header">
+              <div class="chart-title-group">
+                <h3><i class="fa-solid fa-table-list"></i> Neraca Fisik Pasokan & Permintaan Pasar Komoditas</h3>
+                <span class="chart-subtitle">Rincian kuantitatif produksi, impor, konsumsi, ekspor, dan rasio ketahanan
+                  stok</span>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Periode</th>
+                    <th>Total Pasokan</th>
+                    <th>Produksi Domestik</th>
+                    <th>Impor</th>
+                    <th>Total Permintaan</th>
+                    <th>Konsumsi Domestik</th>
+                    <th>Ekspor</th>
+                    <th>Stock-to-Use</th>
+                    <th>Days of Cover</th>
+                    <th>Lead Time</th>
+                    <th>Kerapatan Pasar</th>
+                  </tr>
+                </thead>
+                <tbody id="forecastingSupplyDemandTableBody">
+                  <!-- Rendered via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODAL: KONTEKS TEKS CHATBOT AI -->
+      <div id="marketAiContextModal" class="modal-overlay hidden">
+        <div class="modal-box-clean">
+          <div class="modal-header-clean">
+            <h3><i class="fa-solid fa-robot" style="color: #2563eb;"></i> Konteks Teks Chatbot AI (Market Intelligence)
+            </h3>
+            <button class="pill-btn" id="btnCloseAiContextModalX"
+              style="background: transparent; border: none; font-size: 1.1rem; cursor: pointer; color: #64748b;">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+          <div class="modal-body-clean">
+            <p style="font-size: 0.82rem; color: #64748b; margin-top: 0; margin-bottom: 0.75rem;">
+              Berikut adalah string payload teks konteks yang diagregasikan backend secara otomatis dari seluruh sumber
+              eksternal & internal untuk diinjeksikan ke LLM Chatbot AMI:
+            </p>
+            <pre class="context-pre-box" id="marketAiContextPre">Memuat konteks teks AI...</pre>
+          </div>
+          <div class="modal-footer-clean">
+            <button class="pill-btn" id="btnCopyAiContext"
+              style="background: #2563eb; color: #ffffff; border: none; font-weight: 600;">
+              <i class="fa-solid fa-copy"></i> Salin Konteks
+            </button>
+            <button class="pill-btn" id="btnCloseAiContextModal"
+              style="background: #e2e8f0; color: #334155; border: none; font-weight: 600;">
+              Tutup
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODAL: TAMBAH / PANTAU KOMODITAS STRATEGIS -->
+      <div id="modalAddCommodity" class="modal-overlay hidden">
+        <div class="modal-box-clean" style="max-width: 720px; width: 94%;">
+          <div class="modal-header-clean">
+            <h3 style="margin: 0; font-size: 1.15rem; font-weight: 700; color: #0f172a;">
+              <i class="fa-solid fa-layer-group" style="color: #2563eb; margin-right: 0.5rem;"></i> Kelola &amp;
+              Pantau Komoditas
+            </h3>
+            <button class="pill-btn" id="btnCloseAddCommodityModalX"
+              style="background: transparent; border: none; font-size: 1.1rem; cursor: pointer; color: #64748b;">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+          <div class="modal-body-clean" style="max-height: 72vh; overflow-y: auto;">
+            <!-- Section 1: Manajemen Komoditas di Tampilan Toolbar -->
+            <div class="catalog-section mb-4">
+              <div
+                style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.75rem; flex-wrap: wrap; gap: 0.6rem;">
+                <div>
+                  <span style="font-weight: 700; font-size: 0.88rem; color: #1e293b; display: block;">
+                    <i class="fa-solid fa-compass" style="color: #3b82f6;"></i> Atur Komoditas Tampilan Toolbar
+                  </span>
+                  <span style="font-size: 0.75rem; color: #64748b;">Pilih komoditas yang ingin ditampilkan atau
+                    disembunyikan secara dinamis</span>
+                </div>
+                <div style="display: flex; gap: 0.45rem; align-items: center; flex-wrap: wrap;">
+                  <button type="button" id="btnCatalogAddAll" class="btn-catalog-action"
+                    title="Tampilkan semua komoditas di toolbar">
+                    <i class="fa-solid fa-eye"></i> Tampilkan Semua
+                  </button>
+                  <button type="button" id="btnCatalogResetDefault" class="btn-catalog-action"
+                    title="Kembalikan ke 5 komoditas utama">
+                    <i class="fa-solid fa-rotate-left"></i> Reset ke 5 Utama
+                  </button>
+                </div>
+              </div>
+
+              <!-- Search Bar -->
+              <div style="margin-bottom: 0.75rem; position: relative;">
+                <input type="text" id="catalogSearchInput" placeholder="Cari komoditas berdasarkan nama atau sektor..."
+                  style="width: 100%; padding: 0.5rem 0.8rem 0.5rem 2.1rem; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.82rem; background: #ffffff;">
+                <i class="fa-solid fa-magnifying-glass"
+                  style="position: absolute; left: 0.75rem; top: 50%; transform: translateY(-50%); font-size: 0.8rem; color: #94a3b8;"></i>
+              </div>
+
+              <div class="catalog-quick-grid" id="catalogQuickGrid">
+                <!-- Dynamically rendered catalog chips with toggle button & delete custom -->
+              </div>
+            </div>
+
+            <div style="position: relative; text-align: center; margin: 1.25rem 0;">
+              <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 0;">
+              <span
+                style="position: absolute; top: -10px; left: 50%; transform: translateX(-50%); background: #ffffff; padding: 0 12px; font-size: 0.75rem; font-weight: 700; color: #94a3b8; text-transform: uppercase;">atau
+                daftarkan komoditas kustom</span>
+            </div>
+
+            <!-- Section 2: Form Komoditas Kustom Tenant -->
+            <form id="formAddCustomCommodity" onsubmit="return false;">
+              <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 0.75rem; margin-bottom: 0.75rem;">
+                <div>
+                  <label
+                    style="display: block; font-size: 0.78rem; font-weight: 600; color: #334155; margin-bottom: 4px;">Kode
+                    Komoditas <span style="color: #ef4444;">*</span></label>
+                  <input type="text" id="inputCommCode" placeholder="misal: ALUMUNIUM"
+                    style="width: 100%; padding: 0.45rem 0.65rem; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.85rem; font-family: monospace; text-transform: uppercase;"
+                    required>
+                </div>
+                <div>
+                  <label
+                    style="display: block; font-size: 0.78rem; font-weight: 600; color: #334155; margin-bottom: 4px;">Nama
+                    Komoditas <span style="color: #ef4444;">*</span></label>
+                  <input type="text" id="inputCommName" placeholder="misal: Alumunium Ingot & Billet"
+                    style="width: 100%; padding: 0.45rem 0.65rem; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.85rem;"
+                    required>
+                </div>
+              </div>
+
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 0.75rem;">
+                <div>
+                  <label
+                    style="display: block; font-size: 0.78rem; font-weight: 600; color: #334155; margin-bottom: 4px;">Kategori
+                    Sektor</label>
+                  <select id="selectCommCategory"
+                    style="width: 100%; padding: 0.45rem 0.65rem; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.85rem;">
+                    <option value="Agribisnis & Pangan">Agribisnis & Pangan</option>
+                    <option value="Energi & Tambang">Energi & Tambang</option>
+                    <option value="Mineral & Logam">Mineral & Logam</option>
+                    <option value="Manufaktur & Konstruksi">Manufaktur & Konstruksi</option>
+                    <option value="Manufaktur & Pangan">Manufaktur & Pangan</option>
+                    <option value="Lainnya">Lainnya</option>
+                  </select>
+                </div>
+                <div>
+                  <label
+                    style="display: block; font-size: 0.78rem; font-weight: 600; color: #334155; margin-bottom: 4px;">Satuan
+                    Volume</label>
+                  <select id="selectCommUnit"
+                    style="width: 100%; padding: 0.45rem 0.65rem; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.85rem;">
+                    <option value="ton">ton (Metrik Ton)</option>
+                    <option value="barel">barel (Minyak/BBM)</option>
+                    <option value="kg">kg (Kilogram)</option>
+                    <option value="m3">m3 (Meter Kubik)</option>
+                    <option value="liter">liter</option>
+                    <option value="pcs">pcs / unit</option>
+                  </select>
+                </div>
+              </div>
+
+              <div style="margin-bottom: 0.75rem;">
+                <label
+                  style="display: block; font-size: 0.78rem; font-weight: 600; color: #334155; margin-bottom: 4px;">Catatan
+                  / Sumber Data Pasar</label>
+                <input type="text" id="inputCommDesc"
+                  placeholder="misal: Data serapan industri manufaktur kabel & otomotif domestik"
+                  style="width: 100%; padding: 0.45rem 0.65rem; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.85rem;">
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer-clean" style="display: flex; justify-content: flex-end; gap: 0.5rem;">
+            <button class="pill-btn" id="btnCloseAddCommodityModal"
+              style="background: #e2e8f0; color: #334155; border: none; font-weight: 600;">
+              Batal
+            </button>
+            <button class="pill-btn" id="btnSubmitAddCommodity"
+              style="background: #2563eb; color: #ffffff; border: none; font-weight: 600;">
+              <i class="fa-solid fa-plus"></i> Simpan & Pantau
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toastMsg">Data berhasil diperbarui</span>
+  </div>
+
+  <!-- App Script -->
+  <script src="js/app.js?v=2.0.4"></script>
+</body>
+
+</html>

@@ -1,0 +1,8 @@
+FUZZ,url,redirectlocation,position,status_code,content_length,content_words,content_lines,content_type,duration,resultfile
+login,https://hiring.kodegiri.com/login,,1,200,8161,1533,125,text/html; charset=utf-8,84.2586ms,
+logout,https://hiring.kodegiri.com/logout,,2,405,0,1,1,,230.039ms,
+dashboard,https://hiring.kodegiri.com/dashboard,/login,10,302,0,1,1,,145.1587ms,
+users,https://hiring.kodegiri.com/users,/login,15,302,0,1,1,,48.0936ms,
+profile,https://hiring.kodegiri.com/profile,/login,12,302,0,1,1,,95.0337ms,
+up,https://hiring.kodegiri.com/up,,68,200,15,1,1,application/json,63.7243ms,
+robots.txt,https://hiring.kodegiri.com/robots.txt,,79,200,24,2,3,text/plain,81.6428ms,

@@ -1,0 +1,9 @@
+FUZZ,url,redirectlocation,position,status_code,content_length,content_words,content_lines,content_type,duration,resultfile
+users,https://ami.kodegiri.com/api/users,,8,401,29,3,1,application/json; charset=utf-8,19.2219ms,
+config,https://ami.kodegiri.com/api/config,,16,200,1212,17,1,application/json; charset=utf-8,129.173ms,
+system-logs,https://ami.kodegiri.com/api/system-logs,,29,401,29,3,1,application/json; charset=utf-8,24.1834ms,
+companies,https://ami.kodegiri.com/api/companies,,46,401,29,3,1,application/json; charset=utf-8,23.9943ms,
+agents,https://ami.kodegiri.com/api/agents,,48,401,29,3,1,application/json; charset=utf-8,26.6119ms,
+knowledge-bases,https://ami.kodegiri.com/api/knowledge-bases,,50,401,29,3,1,application/json; charset=utf-8,19.7573ms,
+conversations,https://ami.kodegiri.com/api/conversations,,52,401,29,3,1,application/json; charset=utf-8,29.6444ms,
+roles,https://ami.kodegiri.com/api/roles,,64,401,29,3,1,application/json; charset=utf-8,61.6872ms,

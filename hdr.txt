@@ -1,0 +1,32 @@
+HTTP/1.1 200 OK
+Date: Sat, 12 Dec 2026 20:35:37 GMT
+Content-Type: application/json; charset=UTF-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+x-powered-by: PHP/8.3.37
+x-robots-tag: noindex
+x-content-type-options: nosniff
+access-control-expose-headers: X-WP-Total, X-WP-TotalPages, Link
+access-control-allow-headers: Authorization, X-WP-Nonce, Content-Disposition, Content-MD5, Content-Type
+x-wp-total: 204
+x-wp-totalpages: 3
+link: <https://kodegiri.com/wp-json/wp/v2/media?per_page=100&page=1&_fields=source_url%2Ctitle%2Cmime_type>; rel="prev", <https://kodegiri.com/wp-json/wp/v2/media?per_page=100&page=3&_fields=source_url%2Ctitle%2Cmime_type>; rel="next"
+allow: GET
+vary: Origin,Accept-Encoding
+x-litespeed-cache-control: no-cache
+Cache-Control: no-cache, must-revalidate, max-age=0, no-store, private
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+platform: hostinger
+panel: hpanel
+content-security-policy: upgrade-insecure-requests
+x-frame-options: SAMEORIGIN
+x-xss-protection: 1; mode=block
+referrer-policy: strict-origin-when-cross-origin
+permissions-policy: geolocation=(), camera=(), microphone=()
+alt-svc: h3=":443"; ma=86400
+x-turbo-charged-by: LiteSpeed
+cf-cache-status: DYNAMIC
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=LNb1JIAdnEr4cDUWzkHlWirxoDZuq68k%2F9%2FTIJMetxDzIK%2FUFeYT722dWH8jWXqAii6UZKUPPqt9Y3pS%2BiRoEdt3JWcWsClaDGfmu64XQp33r5ruW4%2BpcOxT%2B1J8jZw%3D"}]}
+CF-RAY: a68f843d3ba187c5-SIN
+
